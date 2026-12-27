@@ -1,23 +1,155 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b1220">
 <title>Informe de Inspección Vial</title>
+<link rel="preload" href="fonts/chakra-petch-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/saira-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
- body{font-family:Arial,sans-serif;margin:0} #map{height:60vh}
- .panel{padding:16px 24px} table{border-collapse:collapse;width:100%;font-size:13px}
- td,th{border:1px solid #ddd;padding:4px 8px} th{background:#1F4E79;color:#fff}
- tbody tr{cursor:pointer} tbody tr:hover{background:#f2f6fb} tbody tr.sel{background:#dbe8f6}
- .chip{display:inline-block;padding:4px 12px;margin:4px;border-radius:12px;background:#eee;border:1px solid transparent;font:inherit;font-size:14px;cursor:pointer}
- .chip.on{background:#1F4E79;color:#fff} .chip.total{cursor:default;background:#f7f7f7;border-color:#ddd}
- .controles{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:8px;font-size:14px}
- .controles input[type=range]{width:180px;vertical-align:middle}
- .btn{padding:6px 14px;border-radius:8px;border:1px solid #1F4E79;background:#fff;color:#1F4E79;font:inherit;cursor:pointer}
- .btn:hover{background:#1F4E79;color:#fff} .btn:disabled{opacity:.4;cursor:default;background:#fff;color:#1F4E79}
- .ayuda{color:#666;font-size:12px;margin:4px 0 0} .vacio{color:#666;text-align:center;padding:12px}
- .leyenda{display:inline-flex;gap:10px;align-items:center;font-size:12px;color:#444}
- .leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+ @font-face{font-family:"Chakra Petch";src:url(fonts/chakra-petch-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+ @font-face{font-family:"Chakra Petch";src:url(fonts/chakra-petch-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+ @font-face{font-family:"Chakra Petch";src:url(fonts/chakra-petch-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+ @font-face{font-family:"Saira";src:url(fonts/saira-var.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+
+ :root{
+  --bg:#0b1220; --panel:#111a2e; --panel2:#0e1626;
+  --accent:#38bdf8; --accent2:#818cf8;
+  --text:#e2e8f0; --muted:#94a3b8; --ok:#34d399; --rec:#f43f5e;
+  --border:rgba(148,163,184,.16);
+  --glass:rgba(17,26,46,.55);
+  --hud:"Chakra Petch",ui-monospace,"Segoe UI",sans-serif;
+  --body:"Saira",system-ui,"Segoe UI",Roboto,sans-serif;
+  --ease:cubic-bezier(.23,1,.32,1);
+ }
+ *,*::before,*::after{box-sizing:border-box}
+ html{background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%}
+ body{margin:0;min-height:100vh;color:var(--text);font:400 15px/1.5 var(--body);
+  background:
+   radial-gradient(900px 420px at 0% 0%,rgba(56,189,248,.08),transparent 60%),
+   radial-gradient(700px 380px at 100% 30%,rgba(129,140,248,.07),transparent 60%),
+   var(--bg);
+  padding:12px;}
+ .marco{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+
+ /* Paneles de vidrio */
+ .panel{position:relative;padding:14px 16px;border-radius:14px;border:1px solid var(--border);
+  background:rgba(17,26,46,.92);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+ @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  .panel{background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+ }
+ h2,h3{font-family:var(--hud);font-weight:600;letter-spacing:.01em;margin:0;color:var(--text);text-wrap:balance}
+ h2{font-size:clamp(16px,2.4vw,20px);line-height:1.25;display:flex;align-items:baseline;gap:10px}
+ h2::before{content:"";flex:none;width:8px;height:8px;border-radius:1px;background:var(--accent);
+  box-shadow:0 0 0 3px rgba(56,189,248,.18);transform:translateY(-2px)}
+ h3{font-size:16px;line-height:1.3;margin-bottom:10px}
+ #conteo{font-family:var(--hud);font-weight:500;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+ /* Chips de clase */
+ #chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+ .chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;margin:0;border-radius:4px;
+  border:1px solid var(--border);background:rgba(14,22,38,.7);color:var(--muted);
+  font:500 13px/1.2 var(--hud);font-variant-numeric:tabular-nums;cursor:pointer;
+  transition:background-color .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease)}
+ .chip b{font-weight:600}
+ .chip::before{content:"";width:10px;height:10px;border-radius:2px;border:1.5px solid currentColor;flex:none}
+ .chip:hover{border-color:rgba(56,189,248,.45);color:var(--text)}
+ .chip.on{color:var(--text);border-color:var(--accent);background:rgba(56,189,248,.12)}
+ .chip.on::before{background:var(--accent);border-color:var(--accent)}
+ .chip.total{cursor:default;color:var(--text);background:transparent;border-style:dashed}
+ .chip.total::before{display:none}
+ .chip.total:hover{border-color:var(--border)}
+
+ .ayuda{color:var(--muted);font-size:13px;margin:8px 0 0}
+
+ /* Controles */
+ .controles{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:10px;font-size:14px}
+ .controles label{display:inline-flex;align-items:center;gap:10px;min-height:40px;color:var(--text)}
+ .controles input[type=range]{width:180px;max-width:46vw;height:40px;margin:0;accent-color:var(--accent);cursor:pointer;background:transparent}
+ #sevval{display:inline-block;min-width:3.2ch;padding:2px 6px;border-radius:2px;text-align:right;
+  font:600 14px/1.2 var(--hud);font-variant-numeric:tabular-nums;color:var(--bg);background:var(--accent)}
+ .btn{min-height:40px;padding:0 16px;border-radius:4px;border:1px solid rgba(56,189,248,.55);
+  background:rgba(56,189,248,.08);color:var(--text);font:600 13px/1 var(--hud);letter-spacing:.02em;cursor:pointer;
+  transition:background-color .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease)}
+ .btn:hover{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+ .btn:disabled,.btn:disabled:hover{opacity:.45;cursor:not-allowed;background:transparent;border-color:var(--border);color:var(--muted)}
+ .leyenda{display:inline-flex;flex-wrap:wrap;gap:12px;align-items:center;font:500 12px/1 var(--hud);color:var(--muted)}
+ .leyenda>span{display:inline-flex;align-items:center}
+ .leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;box-shadow:0 0 0 2px rgba(11,18,32,.9),0 0 0 3px rgba(148,163,184,.35)}
+
+ /* Foco visible */
+ .chip:focus-visible,.btn:focus-visible,.controles input[type=range]:focus-visible,
+ .leaflet-container:focus-visible,.leaflet-bar a:focus-visible,.leaflet-container a:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px}
+
+ /* Visor de cámara */
+ .visor{position:relative;isolation:isolate;border-radius:12px;overflow:hidden;border:1px solid var(--border);
+  background:var(--panel2);box-shadow:0 18px 40px -24px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06)}
+ #map{height:clamp(260px,55vh,520px);scroll-margin-top:12px}
+ .esq{position:absolute;z-index:650;width:22px;height:22px;pointer-events:none;border:0 solid var(--accent);opacity:.9}
+ .esq.tl{top:10px;left:10px;border-top-width:2px;border-left-width:2px}
+ .esq.tr{top:10px;right:10px;border-top-width:2px;border-right-width:2px}
+ .esq.bl{bottom:10px;left:10px;border-bottom-width:2px;border-left-width:2px}
+ .esq.br{bottom:10px;right:10px;border-bottom-width:2px;border-right-width:2px}
+ .hud{position:absolute;z-index:650;top:12px;left:50%;transform:translateX(-50%);pointer-events:none;
+  display:flex;align-items:center;gap:10px;white-space:nowrap;padding:4px 10px;border-radius:3px;
+  background:rgba(11,18,32,.72);border:1px solid var(--border);
+  font:500 11px/1.2 var(--hud);letter-spacing:.06em;color:var(--text);font-variant-numeric:tabular-nums}
+ .hud .rec{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:var(--text)}
+ .hud .rec::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--rec);box-shadow:0 0 6px rgba(244,63,94,.7)}
+ .hud .sep{width:1px;height:10px;background:var(--border)}
+ .hud #hudzoom{color:var(--accent)}
+
+ /* Leaflet oscuro */
+ .leaflet-container{background:var(--panel2);font:400 13px/1.4 var(--body);color:var(--text)}
+ .leaflet-tile-pane{filter:invert(1) hue-rotate(200deg) brightness(.92) contrast(.88) saturate(.55)}
+ .leaflet-bar{border:1px solid var(--border)!important;border-radius:4px;box-shadow:0 6px 16px -8px rgba(0,0,0,.7)!important}
+ .leaflet-bar a,.leaflet-bar a:hover,.leaflet-bar a:focus{background-color:rgba(14,22,38,.92);color:var(--text);border-bottom-color:var(--border)}
+ .leaflet-bar a:hover{background-color:rgba(56,189,248,.18);color:var(--text)}
+ .leaflet-bar a.leaflet-disabled{background-color:rgba(14,22,38,.92);color:#475569}
+ .leaflet-touch .leaflet-bar a{width:40px;height:40px;line-height:40px}
+ .leaflet-touch .leaflet-bar a:first-child{border-top-left-radius:3px;border-top-right-radius:3px}
+ .leaflet-touch .leaflet-bar a:last-child{border-bottom-left-radius:3px;border-bottom-right-radius:3px}
+ .leaflet-top.leaflet-left .leaflet-control-zoom{margin-top:40px;margin-left:16px}
+ .leaflet-container .leaflet-control-attribution{background:rgba(11,18,32,.82);color:var(--muted);font:400 11px/1.4 var(--body);padding:2px 8px;border-top-left-radius:4px}
+ .leaflet-control-attribution a{color:var(--accent)}
+ .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--text);box-shadow:0 12px 30px -10px rgba(0,0,0,.85)}
+ .leaflet-popup-content-wrapper{border-radius:4px;border:1px solid rgba(56,189,248,.45)}
+ .leaflet-popup-tip{border:1px solid rgba(56,189,248,.45)}
+ .leaflet-popup-content{margin:12px 14px;font:400 13px/1.5 var(--body);font-variant-numeric:tabular-nums}
+ .leaflet-popup-content b{font:600 14px/1.3 var(--hud);color:var(--accent)}
+ .leaflet-popup-content img{display:block;max-width:100%;height:auto;margin-top:8px;border-radius:2px;border:1px solid var(--border)}
+ .leaflet-container a.leaflet-popup-close-button{color:var(--muted);width:28px;height:28px;font:18px/28px var(--hud)}
+ .leaflet-container a.leaflet-popup-close-button:hover,.leaflet-container a.leaflet-popup-close-button:focus{color:var(--text)}
+
+ /* Tabla */
+ .tabla{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:4px;border:1px solid var(--border);overscroll-behavior-x:contain}
+ table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+ th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+ th{background:rgba(14,22,38,.9);color:var(--muted);font:600 12px/1.2 var(--hud);letter-spacing:.04em;border-bottom-color:rgba(56,189,248,.35)}
+ td{color:var(--text)}
+ td.num,th.num{text-align:right;font-family:var(--hud);font-weight:500;font-variant-numeric:tabular-nums}
+ td.ubic{font-family:var(--hud);font-weight:500;font-variant-numeric:tabular-nums;color:var(--muted)}
+ tbody tr{cursor:pointer;transition:background-color .15s var(--ease)}
+ tbody tr:last-child td{border-bottom:0}
+ tbody tr:hover{background:rgba(56,189,248,.08)}
+ tbody tr.sel{background:rgba(56,189,248,.16);box-shadow:inset 3px 0 0 var(--accent)}
+ tbody tr.sel td.ubic{color:var(--text)}
+ .vacio{color:var(--muted);text-align:center;padding:16px;white-space:normal}
+ tbody tr:has(.vacio){cursor:default}
+ tbody tr:has(.vacio):hover{background:transparent}
+
+ @media (max-width:560px){
+  body{padding:8px}
+  .panel{padding:12px}
+  .hud{font-size:10px;gap:7px;padding:3px 8px}
+ }
+ @media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+ }
 </style></head><body>
+<div class="marco">
 <div class="panel"><h2>Informe de Inspección Vial — Detección Automática de Deterioro</h2>
 <div id="chips"></div>
 <p class="ayuda">Toca una clase para mostrarla u ocultarla. Toca una fila de la tabla para verla en el mapa.</p>
@@ -27,10 +159,16 @@
   <button class="btn" id="csv" type="button">Descargar CSV</button>
   <span class="leyenda"><span><i style="background:#d73027"></i>alta</span><span><i style="background:#fc8d59"></i>media</span><span><i style="background:#fee08b"></i>baja</span></span>
 </div></div>
-<div id="map"></div>
-<div class="panel"><h3>Top deterioros por severidad <small id="conteo" style="font-weight:normal;color:#666"></small></h3>
-<table><thead><tr><th>#</th><th>Clase</th><th>Severidad</th><th>Confianza</th><th>Ubicación</th></tr></thead>
-<tbody id="filas"></tbody></table></div>
+<div class="visor">
+  <div id="map" aria-label="Mapa de deterioros detectados"></div>
+  <span class="esq tl" aria-hidden="true"></span><span class="esq tr" aria-hidden="true"></span>
+  <span class="esq bl" aria-hidden="true"></span><span class="esq br" aria-hidden="true"></span>
+  <div class="hud" aria-hidden="true"><span class="rec">REC</span><span class="sep"></span><span id="hudpos">—</span><span class="sep"></span><span id="hudzoom">Z15</span></div>
+</div>
+<div class="panel"><h3>Top deterioros por severidad <small id="conteo"></small></h3>
+<div class="tabla"><table><thead><tr><th class="num">#</th><th>Clase</th><th class="num">Severidad</th><th class="num">Confianza</th><th>Ubicación</th></tr></thead>
+<tbody id="filas"></tbody></table></div></div>
+</div>
 <script>
 const dets = [
   {"n": 1, "clase": "D00_grieta_longitudinal", "sev": 18.67, "conf": 0.6, "lat": -33.441845, "lon": -70.661528, "color": "#d73027", "img": "recortes/det_0004.jpg"},
@@ -64,8 +202,10 @@ const activas = new Set(clases);
 const sevMax = Math.ceil(Math.max(...dets.map(d => d.sev)));
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const map = L.map('map').setView([-33.4522478, -70.6579422], 15);
+const map = L.map('map', {zoomAnimation:!quieto, fadeAnimation:!quieto, markerZoomAnimation:!quieto})
+  .setView([-33.4522478, -70.6579422], 15);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
   {attribution:'© OpenStreetMap'}).addTo(map);
 const capa = L.layerGroup().addTo(map);
@@ -76,6 +216,14 @@ dets.forEach(d => {
       `<br><img src="${esc(d.img)}" width="200" alt="" onerror="this.remove()">`)
     .on('click', () => marcarFila(d));
 });
+
+// lectura HUD del visor: centro y zoom del mapa
+function hud(){
+  const c = map.getCenter();
+  $('hudpos').textContent = `${c.lat.toFixed(4)}, ${c.lng.toFixed(4)}`;
+  $('hudzoom').textContent = `Z${map.getZoom()}`;
+}
+map.on('moveend', hud); hud();
 
 const slider = $('sevmin');
 slider.max = sevMax; slider.value = 0;
@@ -99,7 +247,7 @@ function render(){
   v.forEach(d => capa.addLayer(d.marker));
   // tabla
   $('filas').innerHTML = v.length ? v.map(d =>
-    `<tr data-n="${d.n}"><td>${d.n}</td><td>${esc(d.clase)}</td><td>${d.sev}</td><td>${d.conf}</td><td>${d.lat}, ${d.lon}</td></tr>`).join('')
+    `<tr data-n="${d.n}"><td class="num">${d.n}</td><td>${esc(d.clase)}</td><td class="num">${d.sev}</td><td class="num">${d.conf}</td><td class="ubic">${d.lat}, ${d.lon}</td></tr>`).join('')
     : '<tr><td colspan="5" class="vacio">Ningún deterioro cumple los filtros.</td></tr>';
   $('conteo').textContent = v.length === dets.length ? '' : `(${v.length} de ${dets.length})`;
   $('csv').disabled = !v.length;
@@ -125,8 +273,8 @@ $('filas').addEventListener('click', e => {
   const tr = e.target.closest('tr[data-n]'); if (!tr) return;
   const d = dets.find(x => x.n === +tr.dataset.n);
   marcarFila(d);
-  $('map').scrollIntoView({behavior:'smooth', block:'start'});
-  map.flyTo([d.lat, d.lon], 17, {duration:0.6});
+  $('map').scrollIntoView({behavior: quieto ? 'auto' : 'smooth', block:'start'});
+  map.flyTo([d.lat, d.lon], 17, {duration:0.6, animate:!quieto});
   map.once('moveend', () => d.marker.openPopup());
 });
 $('csv').addEventListener('click', () => {
