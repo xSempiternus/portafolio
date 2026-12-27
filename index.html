@@ -2,203 +2,293 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nikolas — Visión Computacional Aplicada</title>
-<meta name="description" content="Pipelines de visión computacional que convierten video e imágenes en decisiones: detección de defectos, inspección de infraestructura y análisis automático.">
-<meta name="theme-color" content="#0b1220">
-<link rel="preload" href="fonts/big-shoulders-display-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicolás Richardson, ingeniero físico</title>
+<meta name="description" content="Ingeniero físico. Visión computacional, agentes de IA, software, 3D y divulgación científica. Cada proyecto dice qué se midió y qué falta.">
+<meta name="theme-color" content="#ffb800">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nicolás Richardson, ingeniero físico">
+<meta property="og:description" content="Enseño a las máquinas a medir el mundo, y a decir cuándo no están seguras.">
+<meta property="og:url" content="https://xsempiternus.github.io/portafolio/">
+<meta property="og:image" content="https://xsempiternus.github.io/portafolio/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/cine.css">
-<link rel="stylesheet" href="css/visor.css">
+<link rel="stylesheet" href="css/sitio.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<a class="saltar" href="#proyectos">Saltar a los proyectos</a>
 
-<!-- Capas fijas: luz ambiente detrás del vidrio y grano de película -->
-<div class="luz" aria-hidden="true"></div>
-<div class="grano" aria-hidden="true"></div>
-
-<a class="saltar" href="#casos">Saltar al contenido</a>
-
-<nav>
-  <div class="nav-inner">
-    <a class="logo" href="#top" aria-label="Nikolas, inicio">Nikolas<span>·CV</span></a>
-    <div class="nav-links">
-      <a href="#casos">Casos</a><a href="#proceso">Proceso</a>
-      <a href="#demo">Demo<span class="nav-corto"> en vivo</span></a><a href="#contacto">Contacto</a>
-    </div>
+<nav class="barra" aria-label="Principal">
+  <a class="marca" href="#inicio">Nicolás Richardson</a>
+  <div class="enlaces">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#cine">3D y video</a>
+    <a href="#historia">Historia</a>
+    <a href="#contacto">Contacto</a>
   </div>
 </nav>
 
-<!-- ============ HERO ============ -->
-<header class="hero" id="top">
- <div class="escenario">
-  <div class="portada-texto">
-  <h1 class="titulo" data-split>Convierto video e imágenes<br>en <em>decisiones automáticas</em></h1>
-  <p class="bajada">Pipelines de visión computacional de punta a punta: detección de defectos,
-     inspección de infraestructura y análisis visual — desde los datos crudos
-     hasta el informe que tu equipo usa para decidir.</p>
-  <div class="acciones">
-    <a class="cta" href="#contacto">Agendar demo de 20 min</a>
-    <a class="cta ghost" href="#casos">Ver casos</a>
+<header class="inicio" id="inicio">
+  <div class="gas">
+    <h1 class="nombre"><span>Nicolás</span> <span>Richardson</span></h1>
+    <canvas id="gas" aria-hidden="true"></canvas>
   </div>
-  </div>
-
-  <!-- VISOR DEL HERO: clip de dashcam de Pexels (licencia libre, sin atribución obligatoria) con las cajas
-       de COCO-SSD calculadas sobre ese mismo clip (js/detecciones.json, generado con herramientas/detecciones.html).
-       La URL del clip y el tramo que se repite están en js/cine.js. Si el video no carga, se ve una simulación en canvas.
-       Para usar un video propio: cambia CLIP en js/cine.js y regenera js/detecciones.json con la herramienta. -->
-  <div class="video-wrap visor"><div class="ratio">
-    <video class="clip" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
-    <canvas class="escena" aria-hidden="true"></canvas>
-    <div class="hud">
-      <span class="hud-rec" aria-hidden="true"><i></i>REC</span>
-      <span class="hud-tc" aria-hidden="true">TC <b>00:00:00:00</b></span>
-      <span class="hud-der" aria-hidden="true"><span class="hud-modelo">SIM</span> <b class="hud-n">0</b> det</span>
-      <button class="hud-pausa" type="button" aria-pressed="false">Pausar</button>
+  <div class="presenta">
+    <div class="lema">
+      <p class="frase">Ingeniero físico. Enseño a las máquinas a medir el mundo, y a decir cuándo no están seguras.</p>
+      <p class="acciones">
+        <a class="boton" href="#proyectos">Ver proyectos</a>
+        <a class="boton hueco" href="https://wa.me/56965840158?text=Hola%20Nicol%C3%A1s%2C%20vi%20tu%20portafolio" rel="noopener">Escribir por WhatsApp</a>
+      </p>
     </div>
-    <span class="esq e1" aria-hidden="true"></span><span class="esq e2" aria-hidden="true"></span>
-    <span class="esq e3" aria-hidden="true"></span><span class="esq e4" aria-hidden="true"></span>
-    <span class="reticula" aria-hidden="true"></span>
-    <p class="credito-clip">Clip: dashcam de Jabriel en <a href="https://www.pexels.com/video/busy-urban-traffic-view-from-a-car-31901299/" rel="noopener">Pexels</a>. Cajas: COCO-SSD sobre el mismo clip.</p>
-  </div></div>
- </div>
-
-  <div class="stats">
-    <div class="stat"><div class="n">Medido</div><div class="l">cada modelo con sus métricas y sus límites</div></div>
-    <div class="stat"><div class="n">2 sem</div><div class="l">de tus datos al primer informe</div></div>
-    <div class="stat"><div class="n">24/7</div><div class="l">inspección continua sin fatiga</div></div>
-    <div class="stat"><div class="n">100%</div><div class="l">remoto: tú capturas, yo proceso</div></div>
+    <div class="experimento" id="experimento" hidden>
+      <div class="exp-fila">
+        <button class="boton chico" id="soltar" type="button">Soltar el gas</button>
+        <p class="exp-dato">Entropía <span class="gan">ganada</span> <output id="entropia">0 %</output></p>
+      </div>
+      <canvas id="curva" aria-hidden="true"></canvas>
+      <label class="exp-tiempo">Tiempo
+        <input id="tiempo" type="range" min="0" max="6" step="0.01" value="0">
+      </label>
+      <p class="exp-nota">Mi nombre son <span id="moleculas">miles de</span> moléculas. Si inviertes el tiempo, cada una vuelve por su camino. Lo explico en <a href="https://xsempiternus.github.io/divulgacion/la-flecha-del-tiempo/">La flecha del tiempo</a>.</p>
+    </div>
   </div>
 </header>
 
 <main>
-<!-- ============ CASOS ============ -->
-<section id="casos">
-  <h2 data-split>Casos demostrables</h2>
-  <p class="sub">Cada caso es el mismo pipeline adaptado a un problema distinto —
-     eso es lo que compras: un método claro, con un criterio de éxito acordado antes de partir.</p>
-  <div class="grid">
+<div class="espectro" id="proyectos" role="navigation" aria-label="Proyectos destacados">
+  <a href="#nova" style="--c:var(--lila)"><b>NOVA</b><span>Salud para astronautas</span></a>
+  <a href="#bermguard" style="--c:var(--mina)"><b>BermGuard</b><span>Seguridad en minería</span></a>
+  <a href="#valida" style="--c:var(--papel)"><b>VALIDA</b><span>Citas que se comprueban</span></a>
+  <a href="#fidelya" style="--c:var(--rosa)"><b>Fidelya</b><span>IA para restaurantes</span></a>
+  <a href="#asistencia" style="--c:var(--cancha)"><b>Asistencia facial</b><span>Llegar y quedar presente</span></a>
+  <a href="#turbiedad" style="--c:var(--agua)"><b>Turbiedad</b><span>Agua vista con cámara</span></a>
+</div>
 
-    <article class="card">
-      <div class="media">
-        <!-- Reemplazar por iframe de YouTube del caso vial -->
-        <div class="placeholder"><b>▶ Video caso vial</b>detecciones sobre footage de carretera</div>
-        <span class="caja c1" aria-hidden="true"><i>bache 0.84</i></span>
-      </div>
-      <div class="body">
-        <span class="tag">Infraestructura vial</span>
-        <h3>Deterioro de pavimento desde video vehicular</h3>
-        <p>Dashcam estándar + GPS → catastro georreferenciado de grietas y baches,
-           priorizado por severidad, con evidencia fotográfica auditable.
-           Prototipo en desarrollo, preparado para el dataset público RDD2022.</p>
-        <a class="link" href="#demo">Ver informe interactivo ↓</a>
-      </div>
-    </article>
+<!-- NOVA -->
+<section class="acto" id="nova" style="--c:var(--lila)">
+  <h2 class="ajusta">NOVA</h2>
+  <div class="rejilla">
+    <figure class="m8">
+      <video data-v poster="media/nova-ocular.webp" src="media/nova-ocular.mp4" width="1120" height="630" aria-label="El módulo ocular de NOVA sigue los ojos de Nicolás y cuenta sus parpadeos"></video>
+      <figcaption>El módulo ocular corriendo sobre un video mío, con el código real.</figcaption>
+    </figure>
+    <div class="t4">
+      <p class="grande">Un médico de a bordo para astronautas.</p>
+      <p>Primer lugar, categoría intermedia, NASA Space Apps Chile 2026, con el equipo B&amp;N. Hoy es nominado global.</p>
+      <figure class="mini">
+        <video data-v poster="media/nova-rcp.webp" src="media/nova-rcp.mp4" width="600" height="338" aria-label="Guía de reanimación en realidad aumentada"></video>
+        <figcaption>Guía de reanimación en realidad aumentada, trabajo del equipo.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <dl class="ficha">
+    <div><dt>Mi parte</dt><dd>La visión por computador y el gemelo digital en tiempo real, unidos al sistema 3D de Benjamín Campos.</dd></div>
+    <div><dt>Lo medido</dt><dd>Cerca de 8 milisegundos por cuadro, sin tarjeta gráfica. Compara a cada persona con su propia línea base.</dd></div>
+    <div><dt>Lo que falta</dt><dd>Validación clínica. El gemelo aún se prueba con datos simulados. NOVA avisa, no diagnostica.</dd></div>
+  </dl>
+  <p class="ver"><a href="https://github.com/4mser/nova">Repositorio del equipo</a></p>
+</section>
 
-    <article class="card">
-      <div class="media">
-        <!-- Reemplazar por video/imágenes del caso manufactura -->
-        <div class="placeholder"><b>▶ Video caso manufactura</b>detección de defectos en línea de producción</div>
-        <span class="caja c2" aria-hidden="true"><i>defecto 0.92</i></span>
-      </div>
-      <div class="body">
-        <span class="tag">Manufactura</span>
-        <h3>Defectos de calidad en línea de producción</h3>
-        <p>Detección automática de defectos superficiales en productos de vidrio
-           en línea, con cámaras estándar — reduce la carga de inspección manual
-           y captura fallas invisibles por fatiga. Aplicable a aluminio, madera,
-           cerámica, packaging y alimentos.</p>
-        <a class="link" href="#contacto">Aplicarlo a tu producto →</a>
-      </div>
-    </article>
+<!-- BERMGUARD -->
+<section class="acto" id="bermguard" style="--c:var(--mina)">
+  <h2 class="ajusta">BermGuard</h2>
+  <div class="rejilla inversa">
+    <div class="t4">
+      <p class="grande">Mide el pretil que evita que un camión caiga, y la distancia entre máquinas.</p>
+      <p>Una prueba técnica convertida en visión para minería a rajo abierto, de día y de noche.</p>
+      <figure class="medida" aria-label="Recall en camiones: 0,88, con intervalo de confianza del 95 % entre 0,77 y 0,97">
+        <div class="escala"><i class="rango"></i><i class="punto"></i></div>
+        <div class="marcas"><span>0</span><span>0,5</span><span>1</span></div>
+        <figcaption>Encuentra 88 de cada 100 camiones en video que nunca vio. El rango real está entre 77 y 97.</figcaption>
+      </figure>
+    </div>
+    <figure class="m8">
+      <video data-v poster="media/bermguard.webp" src="media/bermguard.mp4" width="720" height="404" aria-label="Camión y bulldozer detectados en un botadero, con el borde del pretil dibujado"></video>
+      <figcaption>Videos de prueba generados con IA. Las detecciones son del sistema.</figcaption>
+    </figure>
+  </div>
+  <dl class="ficha">
+    <div><dt>Mi parte</dt><dd>Todo: el detector propio, la medición del pretil, la evaluación y el empaquetado.</dd></div>
+    <div><dt>Lo medido</dt><dd>15 cuadros por segundo, casi el doble que el modelo anterior.</dd></div>
+    <div><dt>Lo que falta</dt><dd>Con el umbral de operación todavía no detecta al bulldozer. Está escrito en el informe, no escondido.</dd></div>
+  </dl>
+  <p class="ver"><a href="https://github.com/xSempiternus/BermGuard">Código e informe de BermGuard</a></p>
+</section>
 
-    <article class="card">
-      <div class="media">
-        <div class="placeholder"><b>▶ Tu caso aquí</b>PoC en 4–6 semanas sobre tus propios datos</div>
-        <span class="caja c3" aria-hidden="true"><i>tu caso ?</i></span>
-      </div>
-      <div class="body">
-        <span class="tag">Tu industria</span>
-        <h3>¿Drones, CCTV, agro, energía solar?</h3>
-        <p>Si tu operación ya genera video o imágenes (drones, cámaras fijas,
-           vehículos), ese material contiene respuestas que hoy nadie procesa.
-           PoC de precio fijo con criterio de éxito medible y acordado antes de partir.</p>
-        <a class="link" href="#contacto">Conversemos tu caso →</a>
-      </div>
-    </article>
+<!-- VALIDA -->
+<section class="acto" id="valida" style="--c:var(--papel)">
+  <h2 class="ajusta">VALIDA</h2>
+  <div class="rejilla">
+    <figure class="m8 citas" aria-label="32 citas falsas presentadas, ninguna aceptada">
+      <ol id="citas" aria-hidden="true"></ol>
+      <figcaption>Le presenté 32 citas falsas. No aceptó ninguna.</figcaption>
+    </figure>
+    <div class="t4">
+      <p class="grande">Compara un documento con la norma, y no cita nada que no haya comprobado.</p>
+      <p>La IA propone; un programa busca cada cita en el texto original. Si no está, no pasa. Nace de lo que aprendí validando modelos de riesgo para la banca.</p>
+    </div>
+  </div>
+  <dl class="ficha">
+    <div><dt>Mi parte</dt><dd>Proyecto propio, de la idea a la aplicación de escritorio.</dd></div>
+    <div><dt>Lo medido</dt><dd>0 de 32 citas falsas aceptadas y 14 de 14 defectos encontrados en un documento ficticio.</dd></div>
+    <div><dt>Lo que falta</dt><dd>Una evaluación independiente. Hasta ahora la prueba la diseñé yo.</dd></div>
+  </dl>
+</section>
 
+<!-- FIDELYA -->
+<section class="acto" id="fidelya" style="--c:var(--rosa)">
+  <h2 class="ajusta">Fidelya</h2>
+  <div class="rejilla">
+    <figure class="m8">
+      <video data-v poster="media/fidelya.webp" src="media/fidelya.mp4" width="1000" height="562" aria-label="Carta digital de Fidelya en tres teléfonos"></video>
+      <figcaption>La carta digital de demostración.</figcaption>
+    </figure>
+    <div class="t4 con-aura">
+      <p class="grande">Restaurantes que conocen a sus clientes y los hacen volver.</p>
+      <p>Carta con QR, pedido desde la mesa, puntos y una IA que recomienda. Soy cofundador y director científico.</p>
+      <video class="aura" data-v poster="media/aura.webp" src="media/aura.mp4" width="640" height="640" aria-label="AURA, la mascota 3D de Fidelya"></video>
+    </div>
+  </div>
+  <dl class="ficha">
+    <div><dt>AURA Analytics</dt><dd>Un agente que diseñé y construí: detecta qué clientes se están yendo y propone qué hacer.</dd></div>
+    <div><dt>AMBAR</dt><dd>El asistente que responde las dudas de los dueños de locales.</dd></div>
+    <div><dt>Content Studio</dt><dd>Produce reels y publicidad con el estilo de cada marca.</dd></div>
+  </dl>
+  <p class="ver"><a href="https://fidelya.cl">Sitio de Fidelya</a> <a href="https://demo.fidelya.cl">Probar la carta</a></p>
+</section>
+
+<!-- ASISTENCIA -->
+<section class="acto" id="asistencia" style="--c:var(--cancha)">
+  <h2 class="ajusta">Asistencia facial</h2>
+  <div class="rejilla inversa">
+    <div class="t4">
+      <p class="grande">Miras la cámara y quedas presente.</p>
+      <p>Para cualquier lugar donde importa saber quién llegó: empresas, hoteles, cocinas, colegios. La primera versión funciona en escuelas de fútbol.</p>
+    </div>
+    <figure class="m8">
+      <video data-v poster="media/asistencia.webp" src="media/asistencia.mp4" width="1080" height="676" aria-label="Inscripción de una persona y reconocimiento en vivo"></video>
+      <figcaption>La aplicación real con datos de prueba. La cara es la mía.</figcaption>
+    </figure>
+  </div>
+  <dl class="ficha">
+    <div><dt>Mi parte</dt><dd>El sistema completo: inscripción, reconocimiento y panel del equipo.</dd></div>
+    <div><dt>Lo medido</dt><dd>97,5 % de acierto y ninguna persona confundida con otra, en 735 comparaciones.</dd></div>
+    <div><dt>Lo que falta</dt><dd>Más gente. La muestra fue de 13 personas, así que aún no representa el uso diario.</dd></div>
+  </dl>
+</section>
+
+<!-- TURBIEDAD -->
+<section class="acto" id="turbiedad" style="--c:var(--agua)">
+  <h2 class="ajusta">Turbiedad</h2>
+  <div class="rejilla">
+    <figure class="m8 vasos" aria-label="De 20 fotos de prueba, el modelo acertó 19">
+      <ol id="vasos" aria-hidden="true"></ol>
+      <figcaption>Cada vaso es una foto de prueba. El modelo acertó 19 de 20. Dibujo ilustrativo.</figcaption>
+    </figure>
+    <div class="t4">
+      <p class="grande">¿Qué tan sucia está el agua? Lo responde una foto.</p>
+      <p>Mi tesis de ingeniería física. Aquí empezó todo: una cámara haciendo parte del trabajo de un instrumento de laboratorio.</p>
+    </div>
+  </div>
+  <dl class="ficha">
+    <div><dt>Mi parte</dt><dd>Toda la etapa experimental: montaje, muestras y fotografías.</dd></div>
+    <div><dt>Lo medido</dt><dd>19 aciertos en 20 fotos de prueba, con 118 imágenes en total.</dd></div>
+    <div><dt>Lo que falta</dt><dd>Muchas más muestras. El artículo quedó como manuscrito no publicado.</dd></div>
+  </dl>
+</section>
+
+<!-- MÁS TRABAJO -->
+<section class="mas" id="mas">
+  <h2>También construí</h2>
+  <div class="doble">
+    <figure>
+      <video data-v poster="media/tunel.webp" src="media/tunel.mp4" width="960" height="540" aria-label="Recreación sintética de un túnel con filtraciones marcadas"></video>
+      <figcaption><b>Filtraciones en túneles.</b> Un detector que encuentra humedad y la ordena por gravedad. Lo que ves es una recreación en Blender: el video real es de la empresa y no se publica.</figcaption>
+    </figure>
+    <figure>
+      <img src="media/ada.webp" width="1100" height="688" loading="lazy" alt="ADA Work con tres sesiones de trabajo abiertas y el panel de tareas">
+      <figcaption><b>ADA Work.</b> Mi plataforma para dirigir varios agentes de IA a la vez, con memoria y reglas que solo valen si las apruebo. Construida sobre <a href="https://github.com/4mser/ada">ADA</a>, de Nicolás Moreno. Datos de demostración.</figcaption>
+    </figure>
+  </div>
+  <ul class="lista">
+    <li><b>VideoRoom</b><p>Convierte tomas del celular en un cover sincronizado, mezclado y con letra, sin subir nada a internet.</p></li>
+    <li><b>Brew</b><p>Extensión de VS Code para guardar y subir cambios de varios proyectos de un vistazo.</p><a href="https://github.com/xSempiternus/widget-git/releases/latest">Instalar Brew</a></li>
+    <li><b>Nous Diseño</b><p>Sitio en preparación para un estudio de diseño editorial y gráfico.</p><a href="https://claude.ai/artifact/DWiBWbY1ojXrigWNtpdx4o">Ver la muestra</a></li>
+    <li><b>Contiva</b><p>Software contable chileno. Apoyo técnico y desarrollo con agentes, junto a un equipo de auditoría.</p></li>
+  </ul>
+</section>
+
+<!-- CINE -->
+<section class="cine" id="cine">
+  <h2 class="ajusta">Luces, 3D, acción</h2>
+  <div class="sala">
+    <figure class="v1"><video data-v poster="media/perfume-gio.webp" src="media/perfume-gio.mp4" width="540" height="960" aria-label="Anuncio 3D de un perfume bajo el agua"></video><figcaption>Anuncio para Perfumería Richardson</figcaption></figure>
+    <figure class="h1"><video data-v poster="media/balon.webp" src="media/balon.mp4" width="960" height="540" aria-label="Un balón animado salta en un escenario con luces"></video><figcaption>Mascota y tráiler para una copa de fútbol</figcaption></figure>
+    <figure class="v2"><video data-v poster="media/perfume-bleu.webp" src="media/perfume-bleu.mp4" width="540" height="960" aria-label="Anuncio 3D de un perfume sobre un tronco"></video><figcaption>Anuncio para Perfumería Richardson</figcaption></figure>
+    <figure class="c1"><video data-v poster="media/roses.webp" src="media/roses.mp4" width="720" height="716" aria-label="Siluetas de una pareja junto a una ventana de noche"></video><figcaption>Video para mi cover de «Coming Up Roses»</figcaption></figure>
+    <figure class="c2"><video data-v poster="media/nova-mascota.webp" src="media/nova-mascota.mp4" width="640" height="640" aria-label="Mascota de NOVA"></video><figcaption>La mascota de NOVA, trabajo del equipo</figcaption></figure>
+  </div>
+  <p class="nota">Modelado y animación en Blender. Los perfumes son marcas de sus dueños; las piezas son de la tienda, no oficiales.</p>
+</section>
+
+<!-- DIVULGACIÓN -->
+<section class="divulga" id="divulgacion">
+  <h2>Física que se puede tocar</h2>
+  <div class="libros">
+    <a href="https://xsempiternus.github.io/divulgacion/la-flecha-del-tiempo/">
+      <img src="media/frasco.webp" width="720" height="871" loading="lazy" alt="Un frasco con gas y su curva de entropía">
+      <b>La flecha del tiempo</b><span>Por qué el café se enfría y nadie recuerda el mañana. Con tres experimentos.</span></a>
+    <a href="https://xsempiternus.github.io/divulgacion/el-efecto-mariposa/">
+      <img src="media/pendulos.webp" width="720" height="834" loading="lazy" alt="El trazo de dos péndulos dobles que se separan">
+      <b>El efecto mariposa</b><span>Por qué no se puede predecir el clima de dentro de un mes. Con tres experimentos.</span></a>
   </div>
 </section>
 
-<!-- ============ PROCESO ============ -->
-<section id="proceso">
-  <h2 data-split>El pipeline (mi método en 5 pasos)</h2>
-  <p class="sub">Mismo proceso en cada caso: cambia el problema, no el método.</p>
-  <ol class="pelicula">
-    <li class="step">
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="2"/><path d="M15.5 10.5l6-3v9l-6-3z"/></svg>
-      <b>1. Captura</b><small>tus cámaras, drones o video existente — sin hardware especial</small></li>
-    <li class="step">
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><path d="M14 17h6M17 14v6"/></svg>
-      <b>2. Preparación</b><small>extracción de frames, limpieza y etiquetado mínimo</small></li>
-    <li class="step">
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/><path d="M9.5 2v4.5M14.5 2v4.5M9.5 17.5V22M14.5 17.5V22M2 9.5h4.5M2 14.5h4.5M17.5 9.5H22M17.5 14.5H22"/><path d="M10 12h4"/></svg>
-      <b>3. Modelo</b><small>fine-tuning de redes preentrenadas (YOLO) sobre tus datos</small></li>
-    <li class="step">
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0113 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
-      <b>4. Análisis</b><small>deduplicación, severidad y georreferenciación automática</small></li>
-    <li class="step">
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M6.5 17V11M11 17V6.5M15.5 17v-8M20 17v-4"/></svg>
-      <b>5. Entregable</b><small>mapa interactivo + datos priorizados listos para decidir</small></li>
+<!-- HISTORIA -->
+<section class="historia" id="historia">
+  <h2>La física me enseñó a medir. El riesgo, a desconfiar de lo medido. El software, a hacerlo útil.</h2>
+  <ol>
+    <li><b>Medir</b><p>Estudié ingeniería física en la Universidad Andrés Bello. Montar, calibrar y no creer en un número sin su error.</p></li>
+    <li><b>Ver</b><p>En 2024, en mi tesis, una cámara aprendió a estimar la turbiedad del agua. Después llevé la idea a túneles.</p></li>
+    <li><b>Dudar</b><p>Desde 2025 valido modelos de riesgo de crédito para la banca. Mi trabajo es buscar dónde fallan.</p></li>
+    <li><b>Construir</b><p>Ese mismo año cofundé Fidelya, donde la IA la usan personas y no solo un informe.</p></li>
+    <li><b>Unir todo</b><p>En 2026, con B&amp;N, ganamos con NOVA. BermGuard publica sus fallas y VALIDA no acepta una cita sin comprobarla.</p></li>
   </ol>
 </section>
 
-<!-- ============ DEMO INTERACTIVO ============ -->
-<section id="demo">
-  <h2 data-split>Demo interactivo — tócalo tú mismo</h2>
-  <p class="sub">Informe de demostración con datos de ejemplo: cada punto representa un deterioro,
-     con severidad y confianza. Filtra por tipo de daño (grieta, bache…) y por
-     severidad mínima, toca una fila para ubicarla en el mapa y descarga lo filtrado en CSV.
-     Así se vería el informe con los datos de tu operación.</p>
-  <!-- El informe del pipeline se embebe directo. Mantén informe_vial.html en la misma carpeta. -->
-  <div class="monitor visor">
-    <iframe class="demo-frame" src="informe_vial.html" title="Informe interactivo de inspección vial" loading="lazy"></iframe>
-    <span class="esq e1" aria-hidden="true"></span><span class="esq e2" aria-hidden="true"></span>
-    <span class="esq e3" aria-hidden="true"></span><span class="esq e4" aria-hidden="true"></span>
+<!-- SERVICIO -->
+<section class="servicio" id="servicio">
+  <div class="srv-texto">
+    <h2>Si ya grabas video, puedo medir algo en él</h2>
+    <p>Caminos, líneas de producción, faenas, locales. Partimos por una pregunta concreta y acordamos cómo sabremos si funcionó.</p>
+    <p>Este es un ejemplo de informe final. Filtra los daños, toca una fila y míralo en el mapa. Los datos son inventados.</p>
   </div>
-  <p class="nota">
-    ¿Quieres probar el modelo con tu propia imagen?
-    <!-- Cuando publiques la app Gradio en Hugging Face Spaces, pega el link aquí -->
-    <a href="#contacto">→ Demo en vivo próximamente — pídeme acceso anticipado</a>
-  </p>
-</section>
-
-<!-- ============ CONTACTO ============ -->
-<section id="contacto">
-  <div class="contact">
-    <h2 data-split>¿Tu operación genera video o imágenes?</h2>
-    <p class="sub">Agenda 20 minutos: te muestro el demo
-       funcionando y evaluamos si tu caso tiene solución con visión computacional. Sin compromiso.</p>
-    <div class="acciones">
-      <a class="cta" href="https://wa.me/56965840158?text=Hola%20Nicol%C3%A1s%2C%20vi%20tu%20portafolio" rel="noopener">Escribir por WhatsApp</a>
-      <a class="cta ghost" href="tel:+56965840158">Llamar</a>
-      <a class="cta ghost" href="mailto:nikoantu@gmail.com?subject=Contacto%20desde%20tu%20portafolio">Enviar correo</a>
-      <a class="cta ghost" href="https://www.linkedin.com/in/nicolas-richardson-rojas" rel="noopener">LinkedIn</a>
-    </div>
-    <ul class="datos-contacto">
-      <li><span>Teléfono</span> <a href="tel:+56965840158">+56 9 6584 0158</a></li>
-      <li><span>Correo</span> <a href="mailto:nikoantu@gmail.com">nikoantu@gmail.com</a></li>
-      <li><span>Base</span> Santiago, Chile · proyectos remotos en todo el mundo</li>
-    </ul>
-  </div>
+  <iframe src="informe_vial.html" title="Informe de ejemplo de inspección vial, con datos inventados" loading="lazy"></iframe>
 </section>
 </main>
 
-<footer>© 2026 Nikolas — Visión Computacional Aplicada. Demo vial con datos de ejemplo; dataset de referencia: RDD2022 (CC BY-SA 4.0, Arya et al.).</footer>
+<footer class="contacto" id="contacto">
+  <h2 class="ajusta">¿Qué medimos?</h2>
+  <div class="cierre">
+    <p class="grande">Cuéntame qué necesitas ver, contar o entender.</p>
+    <ul>
+      <li><a class="boton" href="https://wa.me/56965840158?text=Hola%20Nicol%C3%A1s%2C%20vi%20tu%20portafolio" rel="noopener">WhatsApp +56 9 6584 0158</a></li>
+      <li><a href="mailto:nikoantu@gmail.com?subject=Contacto%20desde%20tu%20portafolio">nikoantu@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/nicolas-richardson-rojas" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/xSempiternus" rel="noopener">GitHub</a></li>
+    </ul>
+  </div>
+  <div class="firma">
+    <video data-v poster="media/sello.webp" src="media/sello.mp4" width="800" height="450" aria-label="Un monito con boina escribe xSempiternus con un pincel de luz"></video>
+    <p>Santiago de Chile, 2026.</p>
+  </div>
+</footer>
 
-<script src="js/cine.js" defer></script>
+<button class="pausa" id="pausa" type="button" aria-label="Pausar videos"><i></i></button>
+<script src="js/sitio.js" defer></script>
 </body>
 </html>

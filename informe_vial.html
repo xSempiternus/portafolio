@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#17120a">
 <title>Informe de Inspección Vial</title>
 <link rel="preload" href="fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,10 +15,10 @@
  @font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-var.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 
  :root{
-  --bg:#0b1220; --panel:#111a2e; --panel2:#0e1626;
-  --accent:#38bdf8; --accent2:#818cf8;
-  --text:#e2e8f0; --muted:#94a3b8; --ok:#34d399; --rec:#f43f5e;
-  --border:rgba(148,163,184,.16);
+  --bg:#17120a; --panel:#211a10; --panel2:#1c160c;
+  --accent:#ffb800; --accent2:#ff8fbf;
+  --text:#f7efdf; --muted:#c2b59c; --ok:#34d399; --rec:#f43f5e;
+  --border:rgba(222,205,170,.16);
   --display:"Big Shoulders Display","Arial Narrow","Roboto Condensed",Impact,sans-serif;
   --hud:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --body:"Instrument Sans",system-ui,"Segoe UI",Roboto,sans-serif;
@@ -42,13 +42,13 @@
  /* Chips de clase */
  #chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
  .chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;margin:0;border-radius:4px;
-  border:1px solid var(--border);background:rgba(14,22,38,.7);color:var(--muted);
+  border:1px solid var(--border);background:rgba(33,26,16,.7);color:var(--muted);
   font:400 12px/1.2 var(--hud);font-variant-numeric:tabular-nums;cursor:pointer;
   transition:background-color .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease)}
  .chip b{font-weight:500}
  .chip::before{content:"";width:10px;height:10px;border-radius:2px;border:1.5px solid currentColor;flex:none}
- .chip:hover{border-color:rgba(56,189,248,.45);color:var(--text)}
- .chip.on{color:var(--text);border-color:var(--accent);background:rgba(56,189,248,.12)}
+ .chip:hover{border-color:rgba(255,184,0,.45);color:var(--text)}
+ .chip.on{color:var(--text);border-color:var(--accent);background:rgba(255,184,0,.12)}
  .chip.on::before{background:var(--accent);border-color:var(--accent)}
  .chip.total{cursor:default;color:var(--text);background:transparent;border-style:dashed}
  .chip.total::before{display:none}
@@ -62,14 +62,14 @@
  .controles input[type=range]{width:180px;max-width:46vw;height:40px;margin:0;accent-color:var(--accent);cursor:pointer;background:transparent}
  #sevval{display:inline-block;min-width:3.2ch;padding:2px 6px;border-radius:2px;text-align:right;
   font:500 13px/1.2 var(--hud);font-variant-numeric:tabular-nums;color:var(--bg);background:var(--accent)}
- .btn{min-height:40px;padding:0 16px;border-radius:4px;border:1px solid rgba(56,189,248,.55);
-  background:rgba(56,189,248,.08);color:var(--text);font:600 14px/1 var(--body);letter-spacing:0;cursor:pointer;
+ .btn{min-height:40px;padding:0 16px;border-radius:4px;border:1px solid rgba(255,184,0,.55);
+  background:rgba(255,184,0,.08);color:var(--text);font:600 14px/1 var(--body);letter-spacing:0;cursor:pointer;
   transition:background-color .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease)}
  .btn:hover{background:var(--accent);border-color:var(--accent);color:var(--bg)}
  .btn:disabled,.btn:disabled:hover{opacity:.45;cursor:not-allowed;background:transparent;border-color:var(--border);color:var(--muted)}
  .leyenda{display:inline-flex;flex-wrap:wrap;gap:12px;align-items:center;font:500 13px/1 var(--body);color:var(--muted)}
  .leyenda>span{display:inline-flex;align-items:center}
- .leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;box-shadow:0 0 0 2px rgba(11,18,32,.9),0 0 0 3px rgba(148,163,184,.35)}
+ .leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;box-shadow:0 0 0 2px rgba(23,18,10,.9),0 0 0 3px rgba(222,205,170,.35)}
 
  /* Foco visible */
  .chip:focus-visible,.btn:focus-visible,.controles input[type=range]:focus-visible,
@@ -90,7 +90,7 @@
  .esq.br{bottom:10px;right:10px;border-bottom-width:2px;border-right-width:2px}
  .hud{position:absolute;z-index:650;top:12px;left:50%;transform:translateX(-50%);pointer-events:none;
   display:flex;align-items:center;gap:10px;white-space:nowrap;padding:4px 10px;border-radius:3px;
-  background:rgba(11,18,32,.72);border:1px solid var(--border);
+  background:rgba(23,18,10,.72);border:1px solid var(--border);
   font:500 11px/1.2 var(--hud);letter-spacing:.03em;color:var(--text);font-variant-numeric:tabular-nums}
  .hud .rec{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:var(--text)}
  .hud .rec::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--rec);box-shadow:0 0 6px rgba(244,63,94,.7)}
@@ -101,18 +101,18 @@
  .leaflet-container{background:var(--panel2);font:400 13px/1.4 var(--body);color:var(--text)}
  .leaflet-tile-pane{filter:invert(1) hue-rotate(200deg) brightness(.92) contrast(.88) saturate(.55)}
  .leaflet-bar{border:1px solid var(--border)!important;border-radius:4px;box-shadow:0 6px 16px -8px rgba(0,0,0,.7)!important}
- .leaflet-bar a,.leaflet-bar a:hover,.leaflet-bar a:focus{background-color:rgba(14,22,38,.92);color:var(--text);border-bottom-color:var(--border)}
- .leaflet-bar a:hover{background-color:rgba(56,189,248,.18);color:var(--text)}
- .leaflet-bar a.leaflet-disabled{background-color:rgba(14,22,38,.92);color:#475569}
+ .leaflet-bar a,.leaflet-bar a:hover,.leaflet-bar a:focus{background-color:rgba(33,26,16,.92);color:var(--text);border-bottom-color:var(--border)}
+ .leaflet-bar a:hover{background-color:rgba(255,184,0,.18);color:var(--text)}
+ .leaflet-bar a.leaflet-disabled{background-color:rgba(33,26,16,.92);color:#6b5f4a}
  .leaflet-touch .leaflet-bar a{width:40px;height:40px;line-height:40px}
  .leaflet-touch .leaflet-bar a:first-child{border-top-left-radius:3px;border-top-right-radius:3px}
  .leaflet-touch .leaflet-bar a:last-child{border-bottom-left-radius:3px;border-bottom-right-radius:3px}
  .leaflet-top.leaflet-left .leaflet-control-zoom{margin-top:40px;margin-left:16px}
- .leaflet-container .leaflet-control-attribution{background:rgba(11,18,32,.82);color:var(--muted);font:400 11px/1.4 var(--body);padding:2px 8px;border-top-left-radius:4px}
+ .leaflet-container .leaflet-control-attribution{background:rgba(23,18,10,.82);color:var(--muted);font:400 11px/1.4 var(--body);padding:2px 8px;border-top-left-radius:4px}
  .leaflet-control-attribution a{color:var(--accent)}
  .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--text);box-shadow:0 12px 30px -10px rgba(0,0,0,.85)}
- .leaflet-popup-content-wrapper{border-radius:4px;border:1px solid rgba(56,189,248,.45)}
- .leaflet-popup-tip{border:1px solid rgba(56,189,248,.45)}
+ .leaflet-popup-content-wrapper{border-radius:4px;border:1px solid rgba(255,184,0,.45)}
+ .leaflet-popup-tip{border:1px solid rgba(255,184,0,.45)}
  .leaflet-popup-content{margin:12px 14px;font:400 13px/1.5 var(--body);font-variant-numeric:tabular-nums}
  .leaflet-popup-content b{font:500 13px/1.3 var(--hud);color:var(--accent)}
  .leaflet-popup-content img{display:block;max-width:100%;height:auto;margin-top:8px;border-radius:2px;border:1px solid var(--border)}
@@ -123,7 +123,7 @@
  .tabla{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:4px;border:1px solid var(--border);overscroll-behavior-x:contain}
  table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
- th{background:var(--panel2);color:var(--muted);font:600 13px/1.2 var(--body);letter-spacing:0;border-bottom-color:rgba(56,189,248,.35)}
+ th{background:var(--panel2);color:var(--muted);font:600 13px/1.2 var(--body);letter-spacing:0;border-bottom-color:rgba(255,184,0,.35)}
  td{color:var(--text)}
  #filas td:nth-child(2){font-family:var(--hud);font-size:13px}
  td.num{font-family:var(--hud);font-weight:400;font-size:13px;font-variant-numeric:tabular-nums}
@@ -131,8 +131,8 @@
  td.ubic{font-family:var(--hud);font-weight:400;font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
  tbody tr{cursor:pointer;transition:background-color .15s var(--ease)}
  tbody tr:last-child td{border-bottom:0}
- tbody tr:hover{background:rgba(56,189,248,.08)}
- tbody tr.sel{background:rgba(56,189,248,.16);box-shadow:inset 3px 0 0 var(--accent)}
+ tbody tr:hover{background:rgba(255,184,0,.08)}
+ tbody tr.sel{background:rgba(255,184,0,.16);box-shadow:inset 3px 0 0 var(--accent)}
  tbody tr.sel td.ubic{color:var(--text)}
  .vacio{color:var(--muted);text-align:center;padding:16px;white-space:normal}
  tbody tr:has(.vacio){cursor:default}
@@ -212,7 +212,7 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
 const capa = L.layerGroup().addTo(map);
 dets.forEach(d => {
   d.marker = L.circleMarker([d.lat, d.lon],
-    {radius:8, color:'#e2e8f0', weight:1.5, fillColor:d.color, fillOpacity:0.85})
+    {radius:8, color:'#f7efdf', weight:1.5, fillColor:d.color, fillOpacity:0.85})
     .bindPopup(`<b>${esc(d.clase)}</b><br>Severidad: ${d.sev}<br>Confianza: ${d.conf}` +
       `<br><img src="${esc(d.img)}" width="200" alt="" onerror="this.remove()">`)
     .on('click', () => marcarFila(d));
