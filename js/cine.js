@@ -119,7 +119,7 @@
   let semilla = 7;
   const rnd = () => ((semilla = (semilla * 16807) % 2147483647) - 1) / 2147483646;
 
-  const LEJOS = 34, CERCA = 0.9, VEL = 4.2; // unidades de carretera
+  const LEJOS = 30, CERCA = 0.9, VEL = 4.2; // unidades de carretera
   let W = 0, H = 0, dpr = 1, objs = [], recorrido = 0, deteccion = 0;
 
   function nuevo(D) {
@@ -128,9 +128,9 @@
     const n = 7 + Math.floor(rnd() * 5);
     for (let k = 0; k < n; k++) forma.push([rnd() * 2 - 1, rnd() * 2 - 1]);
     return { c, D, X: (rnd() * 1.4 - 0.7), ang: rnd() * Math.PI, forma,
-             conf: 0.62 + rnd() * 0.33, tam: c.tipo === 'bache' ? 0.16 + rnd() * 0.1 : 0.28 + rnd() * 0.22 };
+             conf: 0.62 + rnd() * 0.33, tam: c.tipo === 'bache' ? 0.22 + rnd() * 0.12 : 0.42 + rnd() * 0.3 };
   }
-  function sembrar() { objs = []; for (let D = 4; D < LEJOS; D += 4.5 + rnd() * 3) objs.push(nuevo(D)); }
+  function sembrar() { objs = []; for (let D = 3; D < LEJOS; D += 2.6 + rnd() * 1.8) objs.push(nuevo(D)); }
 
   function medir() {
     const r = cv.getBoundingClientRect();
@@ -164,7 +164,7 @@
     ctx.fillStyle = '#080d18'; ctx.fillRect(0, hy, W, H - hy);
     // Calzada
     const rg = ctx.createLinearGradient(0, hy, 0, H);
-    rg.addColorStop(0, '#1a2438'); rg.addColorStop(1, '#232d40');
+    rg.addColorStop(0, '#1e2840'); rg.addColorStop(1, '#2a3550');
     ctx.fillStyle = rg;
     ctx.beginPath();
     ctx.moveTo(X(-1, LEJOS), Y(LEJOS)); ctx.lineTo(X(1, LEJOS), Y(LEJOS));
@@ -197,7 +197,7 @@
       const sy = s * (H - hy) / half * 0.9; // aplastado por la perspectiva
       ctx.save(); ctx.translate(cx, cy);
       ctx.strokeStyle = 'rgba(4,7,13,.9)'; ctx.fillStyle = 'rgba(4,7,13,.82)';
-      ctx.lineWidth = Math.max(1, s * 0.05); ctx.lineJoin = 'round';
+      ctx.lineWidth = Math.max(1.4, s * 0.045); ctx.lineJoin = 'round';
       if (o.c.tipo === 'bache') {
         ctx.beginPath(); ctx.ellipse(0, 0, s * 0.5, sy * 0.32, 0, 0, Math.PI * 2); ctx.fill();
       } else if (o.c.tipo === 'coco') {
@@ -219,16 +219,16 @@
       }
       ctx.restore();
 
-      if (o.D < 20) {
+      if (o.D < 15) {
         deteccion++;
         const bw = o.c.tipo === 'grieta' ? s * 0.42 : s * 1.08;
         const bh = o.c.tipo === 'grieta' ? sy * 1.1 : sy * 0.78;
         const bx = cx - bw / 2, by = cy - bh / 2;
-        const a = Math.min(1, (20 - o.D) / 3);
+        const a = Math.min(1, (15 - o.D) / 2.5);
         ctx.globalAlpha = a;
         ctx.strokeStyle = o.c.col; ctx.lineWidth = 1.5;
         ctx.strokeRect(Math.round(bx) + .5, Math.round(by) + .5, Math.round(bw), Math.round(bh));
-        const conf = Math.min(0.99, o.conf - 0.12 * (o.D / 20) + Math.sin(t * 0.01 + o.X * 9) * 0.006);
+        const conf = Math.min(0.99, o.conf - 0.12 * (o.D / 15) + Math.sin(t * 0.01 + o.X * 9) * 0.006);
         const txt = `${o.c.cod} ${o.c.nom} ${conf.toFixed(2)}`;
         const tw = ctx.measureText(txt).width + 10, th = Math.max(16, W / 48);
         if (bw > 26) {
@@ -271,7 +271,7 @@
     objs.forEach((o) => { o.D -= VEL * dt; });
     if (objs.some((o) => o.D < CERCA)) {
       objs = objs.filter((o) => o.D >= CERCA);
-      objs.push(nuevo(LEJOS + rnd() * 3));
+      objs.push(nuevo(Math.max(LEJOS, Math.max(...objs.map((o) => o.D)) + 2.6 + rnd() * 1.8)));
     }
     dibujar(now - t0);
     const tc = timecode(now - t0);

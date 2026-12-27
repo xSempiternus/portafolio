@@ -283,3 +283,13 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:36px 24px 4
   .caja,.esq,.cta,.nav-links a,.card,.reticula{transition:none}
   .apertura{display:none}
 }
+
+/* Corchetes de visor en los medios de cada caso (8 trazos con degradados, sin elementos extra) */
+.card .media::after{content:"";position:absolute;inset:12px;pointer-events:none;z-index:1;opacity:.75;
+  --c:rgba(56,189,248,.8);
+  background:
+    linear-gradient(var(--c),var(--c)) 0 0/16px 1.5px, linear-gradient(var(--c),var(--c)) 0 0/1.5px 16px,
+    linear-gradient(var(--c),var(--c)) 100% 0/16px 1.5px, linear-gradient(var(--c),var(--c)) 100% 0/1.5px 16px,
+    linear-gradient(var(--c),var(--c)) 0 100%/16px 1.5px, linear-gradient(var(--c),var(--c)) 0 100%/1.5px 16px,
+    linear-gradient(var(--c),var(--c)) 100% 100%/16px 1.5px, linear-gradient(var(--c),var(--c)) 100% 100%/1.5px 16px;
+  background-repeat:no-repeat}
