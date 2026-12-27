@@ -57,7 +57,7 @@ p{text-wrap:pretty}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .vidrio,nav,.stat,.card,.step,.contact,.monitor,.cta.ghost{background:rgba(17,26,46,.92)}}
 
-section{max-width:var(--ancho);margin:0 auto;padding:88px 24px}
+section{max-width:var(--ancho);margin:0 auto;padding:88px 24px;scroll-margin-top:56px}
 h2{font-size:clamp(1.9rem,4.2vw,2.8rem);margin-bottom:12px}
 .sub{color:var(--muted);margin-bottom:40px;max-width:64ch}
 
@@ -196,6 +196,8 @@ nav{position:sticky;top:0;z-index:20;border-width:0 0 1px;border-radius:0}
   .card:hover .caja{opacity:1;transform:none}
 }
 .card:focus-within{border-color:rgba(56,189,248,.45)}
+/* En pantallas táctiles la caja aparece cuando el caso llega al centro */
+.card.enfocada .caja{opacity:1;transform:none}
 
 /* ============ PROCESO: tira de película ============ */
 .pelicula{list-style:none;padding:20px 14px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;
@@ -251,7 +253,8 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:36px 24px 4
 @media (max-width:860px){
   .stats{grid-template-columns:repeat(2,1fr);max-width:none;margin-left:24px;margin-right:24px}
   .pelicula{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(190px,62%);
-            overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 14px;scrollbar-width:thin}
+            overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 14px;scrollbar-width:none}
+  .pelicula::-webkit-scrollbar{display:none}
   .step{scroll-snap-align:start}
 }
 @media (max-width:640px){

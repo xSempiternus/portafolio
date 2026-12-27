@@ -51,6 +51,14 @@
   }, { rootMargin: '0px 0px -12% 0px' });
   $$('[data-split]:not(.titulo), .pelicula').forEach((el) => io.observe(el));
 
+  // Sin puntero fino no hay hover: la caja de detección de cada caso se enciende al centrarlo
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const ioCasos = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('enfocada'); ioCasos.unobserve(e.target); }
+    }), { rootMargin: '-35% 0px -35% 0px' });
+    $$('.card').forEach((c) => ioCasos.observe(c));
+  }
+
   /* ---------- Portada: un solo momento orquestado ---------- */
   const titulo = $('.titulo');
   function entrarPortada() {
@@ -224,7 +232,10 @@
         const bw = o.c.tipo === 'grieta' ? s * 0.42 : s * 1.08;
         const bh = o.c.tipo === 'grieta' ? sy * 1.1 : sy * 0.78;
         const bx = cx - bw / 2, by = cy - bh / 2;
-        const a = Math.min(1, (15 - o.D) / 2.5);
+        let a = Math.min(1, (15 - o.D) / 2.5);
+        // En vertical el título ocupa la mitad baja: las cajas se apagan antes de llegar a él
+        if (vertical) a *= Math.max(0, Math.min(1, (H * 0.56 - by) / (H * 0.08)));
+        if (a <= 0) { deteccion--; return; }
         ctx.globalAlpha = a;
         ctx.strokeStyle = o.c.col; ctx.lineWidth = 1.5;
         ctx.strokeRect(Math.round(bx) + .5, Math.round(by) + .5, Math.round(bw), Math.round(bh));

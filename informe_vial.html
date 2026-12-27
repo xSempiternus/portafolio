@@ -148,6 +148,7 @@
  @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
  }
+  tbody tr[data-n]:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 </style></head><body>
 <div class="marco">
 <div class="panel"><h2>Informe de Inspección Vial — Detección Automática de Deterioro</h2>
@@ -247,7 +248,7 @@ function render(){
   v.forEach(d => capa.addLayer(d.marker));
   // tabla
   $('filas').innerHTML = v.length ? v.map(d =>
-    `<tr data-n="${d.n}"><td class="num">${d.n}</td><td>${esc(d.clase)}</td><td class="num">${d.sev}</td><td class="num">${d.conf}</td><td class="ubic">${d.lat}, ${d.lon}</td></tr>`).join('')
+    `<tr data-n="${d.n}" tabindex="0"><td class="num">${d.n}</td><td>${esc(d.clase)}</td><td class="num">${d.sev}</td><td class="num">${d.conf}</td><td class="ubic">${d.lat}, ${d.lon}</td></tr>`).join('')
     : '<tr><td colspan="5" class="vacio">Ningún deterioro cumple los filtros.</td></tr>';
   $('conteo').textContent = v.length === dets.length ? '' : `(${v.length} de ${dets.length})`;
   $('csv').disabled = !v.length;
@@ -276,6 +277,10 @@ $('filas').addEventListener('click', e => {
   $('map').scrollIntoView({behavior: quieto ? 'auto' : 'smooth', block:'start'});
   map.flyTo([d.lat, d.lon], 17, {duration:0.6, animate:!quieto});
   map.once('moveend', () => d.marker.openPopup());
+});
+// Teclado: Enter o espacio sobre una fila hace lo mismo que tocarla
+$('filas').addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('tr[data-n]')) { e.preventDefault(); e.target.click(); }
 });
 $('csv').addEventListener('click', () => {
   const v = visibles();
