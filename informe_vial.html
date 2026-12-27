@@ -3,56 +3,49 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b1220">
 <title>Informe de Inspección Vial</title>
-<link rel="preload" href="fonts/chakra-petch-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/saira-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
- @font-face{font-family:"Chakra Petch";src:url(fonts/chakra-petch-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
- @font-face{font-family:"Chakra Petch";src:url(fonts/chakra-petch-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
- @font-face{font-family:"Chakra Petch";src:url(fonts/chakra-petch-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
- @font-face{font-family:"Saira";src:url(fonts/saira-var.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+ /* Mismo sistema que el portafolio: display condensada (títulos), sans (texto y controles),
+    mono (HUD, cifras, clases del modelo) */
+ @font-face{font-family:"Big Shoulders Display";src:url(fonts/big-shoulders-display-var.woff2) format("woff2");font-weight:500 900;font-style:normal;font-display:swap}
+ @font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-var.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+ @font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-var.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 
  :root{
   --bg:#0b1220; --panel:#111a2e; --panel2:#0e1626;
   --accent:#38bdf8; --accent2:#818cf8;
   --text:#e2e8f0; --muted:#94a3b8; --ok:#34d399; --rec:#f43f5e;
   --border:rgba(148,163,184,.16);
-  --glass:rgba(17,26,46,.55);
-  --hud:"Chakra Petch",ui-monospace,"Segoe UI",sans-serif;
-  --body:"Saira",system-ui,"Segoe UI",Roboto,sans-serif;
+  --display:"Big Shoulders Display","Arial Narrow","Roboto Condensed",Impact,sans-serif;
+  --hud:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --body:"Instrument Sans",system-ui,"Segoe UI",Roboto,sans-serif;
   --ease:cubic-bezier(.23,1,.32,1);
  }
  *,*::before,*::after{box-sizing:border-box}
  html{background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%}
- body{margin:0;min-height:100vh;color:var(--text);font:400 15px/1.5 var(--body);
-  background:
-   radial-gradient(900px 420px at 0% 0%,rgba(56,189,248,.08),transparent 60%),
-   radial-gradient(700px 380px at 100% 30%,rgba(129,140,248,.07),transparent 60%),
-   var(--bg);
-  padding:12px;}
+ body{margin:0;min-height:100vh;color:var(--text);font:400 15px/1.5 var(--body);background:var(--bg);
+  padding:12px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
  .marco{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 
- /* Paneles de vidrio */
- .panel{position:relative;padding:14px 16px;border-radius:14px;border:1px solid var(--border);
-  background:rgba(17,26,46,.92);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
- @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
-  .panel{background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
- }
- h2,h3{font-family:var(--hud);font-weight:600;letter-spacing:.01em;margin:0;color:var(--text);text-wrap:balance}
- h2{font-size:clamp(16px,2.4vw,20px);line-height:1.25;display:flex;align-items:baseline;gap:10px}
- h2::before{content:"";flex:none;width:8px;height:8px;border-radius:1px;background:var(--accent);
-  box-shadow:0 0 0 3px rgba(56,189,248,.18);transform:translateY(-2px)}
- h3{font-size:16px;line-height:1.3;margin-bottom:10px}
- #conteo{font-family:var(--hud);font-weight:500;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+ /* Paneles: superficie sólida, borde fino */
+ .panel{position:relative;padding:16px 18px;border-radius:8px;border:1px solid var(--border);background:var(--panel)}
+ h2,h3{margin:0;color:var(--text);text-wrap:balance}
+ h2{font-family:var(--display);font-weight:800;font-size:clamp(22px,3.4vw,32px);line-height:.98;letter-spacing:.005em;
+  text-transform:uppercase;display:flex;align-items:baseline;gap:10px}
+ h2::before{content:"";flex:none;width:8px;height:8px;border-radius:1px;background:var(--accent);transform:translateY(-3px)}
+ h3{font-family:var(--body);font-weight:600;font-size:16px;line-height:1.3;letter-spacing:-.005em;margin-bottom:10px}
+ #conteo{font-family:var(--hud);font-weight:400;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 
  /* Chips de clase */
  #chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
  .chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;margin:0;border-radius:4px;
   border:1px solid var(--border);background:rgba(14,22,38,.7);color:var(--muted);
-  font:500 13px/1.2 var(--hud);font-variant-numeric:tabular-nums;cursor:pointer;
+  font:400 12px/1.2 var(--hud);font-variant-numeric:tabular-nums;cursor:pointer;
   transition:background-color .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease)}
- .chip b{font-weight:600}
+ .chip b{font-weight:500}
  .chip::before{content:"";width:10px;height:10px;border-radius:2px;border:1.5px solid currentColor;flex:none}
  .chip:hover{border-color:rgba(56,189,248,.45);color:var(--text)}
  .chip.on{color:var(--text);border-color:var(--accent);background:rgba(56,189,248,.12)}
@@ -68,13 +61,13 @@
  .controles label{display:inline-flex;align-items:center;gap:10px;min-height:40px;color:var(--text)}
  .controles input[type=range]{width:180px;max-width:46vw;height:40px;margin:0;accent-color:var(--accent);cursor:pointer;background:transparent}
  #sevval{display:inline-block;min-width:3.2ch;padding:2px 6px;border-radius:2px;text-align:right;
-  font:600 14px/1.2 var(--hud);font-variant-numeric:tabular-nums;color:var(--bg);background:var(--accent)}
+  font:500 13px/1.2 var(--hud);font-variant-numeric:tabular-nums;color:var(--bg);background:var(--accent)}
  .btn{min-height:40px;padding:0 16px;border-radius:4px;border:1px solid rgba(56,189,248,.55);
-  background:rgba(56,189,248,.08);color:var(--text);font:600 13px/1 var(--hud);letter-spacing:.02em;cursor:pointer;
+  background:rgba(56,189,248,.08);color:var(--text);font:600 14px/1 var(--body);letter-spacing:0;cursor:pointer;
   transition:background-color .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease)}
  .btn:hover{background:var(--accent);border-color:var(--accent);color:var(--bg)}
  .btn:disabled,.btn:disabled:hover{opacity:.45;cursor:not-allowed;background:transparent;border-color:var(--border);color:var(--muted)}
- .leyenda{display:inline-flex;flex-wrap:wrap;gap:12px;align-items:center;font:500 12px/1 var(--hud);color:var(--muted)}
+ .leyenda{display:inline-flex;flex-wrap:wrap;gap:12px;align-items:center;font:500 13px/1 var(--body);color:var(--muted)}
  .leyenda>span{display:inline-flex;align-items:center}
  .leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;box-shadow:0 0 0 2px rgba(11,18,32,.9),0 0 0 3px rgba(148,163,184,.35)}
 
@@ -98,7 +91,7 @@
  .hud{position:absolute;z-index:650;top:12px;left:50%;transform:translateX(-50%);pointer-events:none;
   display:flex;align-items:center;gap:10px;white-space:nowrap;padding:4px 10px;border-radius:3px;
   background:rgba(11,18,32,.72);border:1px solid var(--border);
-  font:500 11px/1.2 var(--hud);letter-spacing:.06em;color:var(--text);font-variant-numeric:tabular-nums}
+  font:500 11px/1.2 var(--hud);letter-spacing:.03em;color:var(--text);font-variant-numeric:tabular-nums}
  .hud .rec{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:var(--text)}
  .hud .rec::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--rec);box-shadow:0 0 6px rgba(244,63,94,.7)}
  .hud .sep{width:1px;height:10px;background:var(--border)}
@@ -121,19 +114,21 @@
  .leaflet-popup-content-wrapper{border-radius:4px;border:1px solid rgba(56,189,248,.45)}
  .leaflet-popup-tip{border:1px solid rgba(56,189,248,.45)}
  .leaflet-popup-content{margin:12px 14px;font:400 13px/1.5 var(--body);font-variant-numeric:tabular-nums}
- .leaflet-popup-content b{font:600 14px/1.3 var(--hud);color:var(--accent)}
+ .leaflet-popup-content b{font:500 13px/1.3 var(--hud);color:var(--accent)}
  .leaflet-popup-content img{display:block;max-width:100%;height:auto;margin-top:8px;border-radius:2px;border:1px solid var(--border)}
- .leaflet-container a.leaflet-popup-close-button{color:var(--muted);width:28px;height:28px;font:18px/28px var(--hud)}
+ .leaflet-container a.leaflet-popup-close-button{color:var(--muted);width:28px;height:28px;font:18px/28px var(--body)}
  .leaflet-container a.leaflet-popup-close-button:hover,.leaflet-container a.leaflet-popup-close-button:focus{color:var(--text)}
 
  /* Tabla */
  .tabla{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:4px;border:1px solid var(--border);overscroll-behavior-x:contain}
  table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
- th{background:rgba(14,22,38,.9);color:var(--muted);font:600 12px/1.2 var(--hud);letter-spacing:.04em;border-bottom-color:rgba(56,189,248,.35)}
+ th{background:var(--panel2);color:var(--muted);font:600 13px/1.2 var(--body);letter-spacing:0;border-bottom-color:rgba(56,189,248,.35)}
  td{color:var(--text)}
- td.num,th.num{text-align:right;font-family:var(--hud);font-weight:500;font-variant-numeric:tabular-nums}
- td.ubic{font-family:var(--hud);font-weight:500;font-variant-numeric:tabular-nums;color:var(--muted)}
+ #filas td:nth-child(2){font-family:var(--hud);font-size:13px}
+ td.num{font-family:var(--hud);font-weight:400;font-size:13px;font-variant-numeric:tabular-nums}
+ td.num,th.num{text-align:right}
+ td.ubic{font-family:var(--hud);font-weight:400;font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
  tbody tr{cursor:pointer;transition:background-color .15s var(--ease)}
  tbody tr:last-child td{border-bottom:0}
  tbody tr:hover{background:rgba(56,189,248,.08)}

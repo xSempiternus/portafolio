@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generador de detecciones del hero</title>
+<style>body{background:#0b1220;color:#e2e8f0;font:14px/1.5 ui-monospace,monospace;margin:20px}pre{white-space:pre-wrap;word-break:break-all}canvas,video{max-width:640px;display:block;margin:8px 0}</style>
+</head><body>
+<!--
+  Herramienta para regenerar js/detecciones.json (las cajas del video del hero).
+  Corre COCO-SSD (TensorFlow.js) sobre el clip, cuadro a cuadro, y deja el JSON en pantalla.
+  Uso:
+    ?buscar=ID_BASE&clip=31901299   → busca las versiones del clip en el CDN de Pexels
+    ?src=URL_MP4&ini=8&fin=20&paso=0.2 → detecta y muestra el JSON
+  No se enlaza desde el sitio.
+-->
+<h1>Detecciones para el hero</h1>
+<p id="estado">…</p>
+<video id="v" muted playsinline crossorigin="anonymous"></video>
+<canvas id="c"></canvas>
+<pre id="out"></pre>
+<script src="https://unpkg.com/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://unpkg.com/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+<script>
+const q = new URLSearchParams(location.search);
+const est = (t) => (document.getElementById('estado').textContent = t);
+const out = document.getElementById('out');
+
+async function probar(url) {
+  return new Promise((res) => {
+    const v = document.createElement('video');
+    v.muted = true; v.preload = 'metadata'; v.crossOrigin = 'anonymous';
+    const fin = (ok) => { v.removeAttribute('src'); v.load(); res(ok ? { url, w: v.videoWidth, h: v.videoHeight, d: v.duration } : null); };
+    v.onloadedmetadata = () => fin(true); v.onerror = () => fin(false);
+    setTimeout(() => fin(false), 8000);
+    v.src = url;
+  });
+}
+
+async function buscar() {
+  const base = +q.get('buscar'), clip = q.get('clip');
+  const tam = ['640_360', '960_540', '1280_720', '1920_1080'];
+  const hallados = [];
+  for (let id = base - 30; id <= base + 30; id++) {
+    est(`probando ${id}… hallados ${hallados.length}`);
+    const r = await Promise.all(tam.map((t) => probar(`https://videos.pexels.com/video-files/${clip}/${id}_${t}_30fps.mp4`)));
+    r.filter(Boolean).forEach((x) => hallados.push(x));
+  }
+  est('listo');
+  out.textContent = JSON.stringify(hallados, null, 1);
+}
+
+async function detectar() {
+  const v = document.getElementById('v'), c = document.getElementById('c'), ctx = c.getContext('2d');
+  const ini = +q.get('ini') || 0, fin = +q.get('fin') || 10, paso = +q.get('paso') || 0.2;
+  const min = +q.get('min') || 0.5;
+  const sirven = new Set(['car', 'truck', 'bus', 'person', 'motorcycle', 'bicycle', 'traffic light', 'stop sign']);
+  est('cargando video…');
+  v.src = q.get('src');
+  await new Promise((r, j) => { v.onloadeddata = r; v.onerror = () => j(new Error('video sin CORS o no existe')); });
+  c.width = v.videoWidth; c.height = v.videoHeight;
+  est('cargando modelo…');
+  const modelo = await cocoSsd.load({ base: q.get('base') || 'mobilenet_v2' });
+  const W = v.videoWidth, H = v.videoHeight, cuadros = [];
+  for (let t = ini; t <= fin + 1e-6; t += paso) {
+    v.currentTime = t;
+    await new Promise((r) => (v.onseeked = r));
+    ctx.drawImage(v, 0, 0);
+    const d = await modelo.detect(c, 30, min);
+    const cajas = d.filter((x) => sirven.has(x.class)).map((x) => [x.class, +x.score.toFixed(2),
+      +(x.bbox[0] / W).toFixed(4), +(x.bbox[1] / H).toFixed(4), +(x.bbox[2] / W).toFixed(4), +(x.bbox[3] / H).toFixed(4)]);
+    cajas.forEach((b) => { ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.strokeRect(b[2] * W, b[3] * H, b[4] * W, b[5] * H); });
+    cuadros.push([+(t - ini).toFixed(2), cajas]);
+    est(`t=${t.toFixed(2)} · ${cajas.length} cajas`);
+  }
+  est(`listo: ${cuadros.length} cuadros`);
+  out.textContent = JSON.stringify({ fuente: q.get('src'), ini, fin, paso, modelo: 'COCO-SSD ' + (q.get('base') || 'mobilenet_v2'), w: W, h: H, cuadros });
+}
+
+(q.has('buscar') ? buscar() : q.has('src') ? detectar() : Promise.resolve()).catch((e) => est('error: ' + e.message));
+</script>
+</body></html>
