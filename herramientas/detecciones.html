@@ -16,8 +16,8 @@
 <video id="v" muted playsinline crossorigin="anonymous"></video>
 <canvas id="c"></canvas>
 <pre id="out"></pre>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+<script src="https://unpkg.com/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://unpkg.com/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
 <script>
 const q = new URLSearchParams(location.search);
 const est = (t) => (document.getElementById('estado').textContent = t);
