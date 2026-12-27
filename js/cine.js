@@ -11,7 +11,9 @@
   /* ---------- Títulos: palabras enmascaradas ----------
      Mantiene el texto accesible: el título conserva aria-label con el texto completo. */
   function split(el) {
-    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+    const tmp = el.cloneNode(true);
+    tmp.querySelectorAll('br').forEach((br) => br.replaceWith(' '));
+    el.setAttribute('aria-label', tmp.textContent.replace(/\s+/g, ' ').trim());
     let i = 0;
     const walk = (node, acento) => {
       [...node.childNodes].forEach((n) => {
@@ -54,7 +56,8 @@
   function entrarPortada() {
     titulo.classList.add('visto');
     if (reduced) return;
-    const piezas = ['.bajada', '.hero .acciones', '.video-wrap', '.stats'].map((s) => $(s));
+    $('.video-wrap').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1200, easing: 'ease-out', fill: 'backwards' });
+    const piezas = ['.bajada', '.hero .acciones', '.stats'].map((s) => $(s));
     piezas.forEach((el, k) => el.animate(
       [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }],
       { duration: 900, delay: 380 + k * 110, easing: EASE, fill: 'backwards' }));
@@ -138,9 +141,11 @@
   }
 
   function dibujar(t) {
-    const hy = H * 0.42;
-    const vx = W * 0.5 + Math.sin(t * 0.00035) * W * 0.018;
-    const half = W * 0.7; // media calzada a distancia 1
+    const vertical = H > W;
+    const hy = H * (vertical ? 0.3 : 0.42);
+    // En pantallas anchas el camino se corre a la derecha para dejar aire al título
+    const vx = W * (W > H * 1.3 ? 0.64 : 0.5) + Math.sin(t * 0.00035) * W * 0.018;
+    const half = vertical ? W * 1.1 : W * 0.7; // media calzada a distancia 1
     const Y = (D) => hy + (H - hy) / D;
     const X = (x, D) => vx + (x * half) / D;
 

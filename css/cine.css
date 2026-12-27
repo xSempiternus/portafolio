@@ -74,14 +74,21 @@ nav{position:sticky;top:0;z-index:20;border-width:0 0 1px;border-radius:0}
              padding:8px 10px;border-radius:4px;transition:color .15s ease,background-color .15s ease}
 .nav-links a:hover{color:var(--text);background:rgba(148,163,184,.08);text-decoration:none}
 
-/* ============ HERO ============ */
-.hero{max-width:var(--ancho);margin:0 auto;padding:clamp(56px,10vw,112px) 24px 40px}
-.titulo{font-size:clamp(2.35rem,6.6vw,4.9rem);line-height:1.02;max-width:15ch;margin-bottom:22px}
+/* ============ HERO: la portada es el visor de la cámara ============ */
+.hero{padding:14px 14px 0}
+.escenario{display:grid;position:relative;min-height:clamp(560px,calc(100svh - 80px),880px);
+           border-radius:14px;overflow:hidden;background:#060b15}
+.escenario>*{grid-area:1/1}
+.portada-texto{position:relative;z-index:4;align-self:end;pointer-events:none;
+  padding:clamp(96px,12vh,140px) clamp(24px,5vw,72px) clamp(36px,6vw,72px)}
+.portada-texto a{pointer-events:auto}
+.titulo{font-size:clamp(2.35rem,6.4vw,5.2rem);line-height:1.02;max-width:14ch;margin-bottom:22px;
+        text-shadow:0 2px 24px rgba(6,11,21,.6)}
 .titulo em{font-style:normal;color:var(--accent)}
 @supports (-webkit-background-clip:text) or (background-clip:text){
-  .titulo em,.titulo .acento>span{background:linear-gradient(90deg,var(--accent),var(--accent2));
+  .titulo .acento>span{background:linear-gradient(90deg,var(--accent),var(--accent2));
     -webkit-background-clip:text;background-clip:text;color:transparent}}
-.bajada{color:var(--muted);max-width:58ch;font-size:clamp(1.05rem,1.6vw,1.2rem);margin-bottom:30px}
+.bajada{color:#cbd5e1;max-width:54ch;font-size:clamp(1.02rem,1.5vw,1.18rem);margin-bottom:28px}
 .acciones{display:flex;flex-wrap:wrap;gap:12px}
 
 /* Palabras partidas para el revelado (las crea js/cine.js) */
@@ -102,11 +109,13 @@ nav{position:sticky;top:0;z-index:20;border-width:0 0 1px;border-radius:0}
 .cta.ghost:hover{background:rgba(56,189,248,.1);border-color:rgba(56,189,248,.5)}
 
 /* ============ VISOR (video hero) ============ */
-.video-wrap{margin:56px 0 0;border-radius:10px;overflow:hidden;position:relative;
-            border:1px solid var(--border);background:#060b15;
-            box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(56,189,248,.06)}
-.video-wrap .ratio{position:relative;padding-top:56.25%}
+.video-wrap{position:relative;overflow:hidden;background:#060b15}
+.video-wrap .ratio{position:relative;height:100%}
 .video-wrap iframe,.video-wrap video,.escena{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+/* Sombra para leer el título sobre la imagen */
+.video-wrap .ratio::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(6,11,21,.88) 0%,rgba(6,11,21,.55) 38%,rgba(6,11,21,0) 70%),
+             linear-gradient(0deg,rgba(6,11,21,.7) 0%,rgba(6,11,21,0) 45%)}
 
 /* Corchetes de enfoque en las 4 esquinas */
 .visor{position:relative}
@@ -143,14 +152,14 @@ nav{position:sticky;top:0;z-index:20;border-width:0 0 1px;border-radius:0}
              repeating-linear-gradient(45deg,var(--panel),var(--panel) 12px,var(--panel2) 12px,var(--panel2) 24px);
              color:var(--muted);font-size:.95rem;text-align:center;padding:20px}
 .placeholder b{color:var(--text);font-family:var(--tech);font-weight:600}
-.video-wrap .placeholder{inset:auto auto 14px 44px;max-width:min(420px,calc(100% - 88px));z-index:3;
+.video-wrap .placeholder{inset:46px 44px auto auto;max-width:min(380px,calc(100% - 88px));z-index:3;
              align-items:flex-start;text-align:left;gap:2px;padding:8px 12px;font-size:.74rem;line-height:1.4;
              background:rgba(6,11,21,.62);border-left:2px solid var(--accent);border-radius:2px;
              -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .video-wrap .placeholder b{font-size:.8rem}
 
 /* ============ STATS (lecturas del HUD) ============ */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:20px;border-radius:10px;overflow:hidden;
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;max-width:calc(var(--ancho) - 48px);margin:20px auto 0;border-radius:10px;overflow:hidden;
        background:var(--border);border:1px solid var(--border)}
 .stat{border:0;border-radius:0;box-shadow:none;padding:20px 22px}
 .stat .n{font-family:var(--tech);font-weight:700;font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.1;color:var(--accent);
@@ -240,7 +249,7 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:36px 24px 4
 
 /* ============ RESPONSIVO ============ */
 @media (max-width:860px){
-  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr);max-width:none;margin-left:24px;margin-right:24px}
   .pelicula{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(190px,62%);
             overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 14px;scrollbar-width:thin}
   .step{scroll-snap-align:start}
@@ -248,16 +257,17 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:36px 24px 4
 @media (max-width:640px){
   body{font-size:1rem}
   section{padding:64px 18px}
-  .hero{padding-left:18px;padding-right:18px}
+  .hero{padding:8px 8px 0}
+  .escenario{min-height:max(560px,calc(100svh - 72px));border-radius:10px}
+  .portada-texto{padding:0 20px 28px}
+  .video-wrap .ratio::after{background:linear-gradient(0deg,rgba(6,11,21,.94) 0%,rgba(6,11,21,.75) 42%,rgba(6,11,21,0) 72%)}
+  .stats{margin:14px 10px 0}
   .nav-inner{padding:10px 14px}
   .nav-links a{font-size:.88rem;padding:8px 7px}
-  .video-wrap{margin-top:40px;margin-left:-18px;margin-right:-18px;border-radius:0;border-left:0;border-right:0}
   .esq{width:16px;height:16px}
   .e1,.e2{top:8px}.e3,.e4{bottom:8px}.e1,.e3{left:8px}.e2,.e4{right:8px}
   .hud{left:30px;right:30px;top:9px;gap:12px}
-  /* el visor es chico: la pizarra pasa bajo la imagen (flujo normal tras el padding de .ratio) */
-  .video-wrap .placeholder{position:static;max-width:none;margin:0;border-left:0;border-top:1px solid var(--border);
-                           padding:12px 18px;background:#060b15}
+  .video-wrap .placeholder{inset:38px 30px auto 30px;max-width:none}
   .demo-frame{height:620px}
   .monitor{padding:6px;margin:0 -8px}
 }
