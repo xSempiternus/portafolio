@@ -24,6 +24,7 @@
 <div class="controles">
   <label>Severidad mínima: <input type="range" id="sevmin" min="0" step="0.5"> <b id="sevval">0</b></label>
   <button class="btn" id="todas" type="button">Mostrar todas</button>
+  <button class="btn" id="csv" type="button">Descargar CSV</button>
   <span class="leyenda"><span><i style="background:#d73027"></i>alta</span><span><i style="background:#fc8d59"></i>media</span><span><i style="background:#fee08b"></i>baja</span></span>
 </div></div>
 <div id="map"></div>
@@ -101,6 +102,7 @@ function render(){
     `<tr data-n="${d.n}"><td>${d.n}</td><td>${esc(d.clase)}</td><td>${d.sev}</td><td>${d.conf}</td><td>${d.lat}, ${d.lon}</td></tr>`).join('')
     : '<tr><td colspan="5" class="vacio">Ningún deterioro cumple los filtros.</td></tr>';
   $('conteo').textContent = v.length === dets.length ? '' : `(${v.length} de ${dets.length})`;
+  $('csv').disabled = !v.length;
 }
 
 function marcarFila(d){
@@ -126,6 +128,17 @@ $('filas').addEventListener('click', e => {
   $('map').scrollIntoView({behavior:'smooth', block:'start'});
   map.flyTo([d.lat, d.lon], 17, {duration:0.6});
   map.once('moveend', () => d.marker.openPopup());
+});
+$('csv').addEventListener('click', () => {
+  const v = visibles();
+  const q = s => /[",\n]/.test(s) ? `"${String(s).replace(/"/g,'""')}"` : s;
+  const lineas = [['n','clase','severidad','confianza','lat','lon'].join(',')]
+    .concat(v.map(d => [d.n, q(d.clase), d.sev, d.conf, d.lat, d.lon].join(',')));
+  const blob = new Blob(['\ufeff' + lineas.join('\r\n') + '\r\n'], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'deterioros_viales.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 render();
 </script></body></html>
