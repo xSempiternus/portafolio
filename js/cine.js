@@ -288,20 +288,125 @@
   let corriendo = false, t0 = performance.now(), ultimo = t0, raf = 0, tcPrevio = '';
   function cuadro(now) {
     const dt = Math.min(0.05, (now - ultimo) / 1000); ultimo = now;
+    if (modoVideo && (clip.currentTime >= det.fin || clip.currentTime < det.ini - 0.5)) clip.currentTime = det.ini;
     recorrido += VEL * dt;
     objs.forEach((o) => { o.D -= VEL * dt; });
     if (objs.some((o) => o.D < CERCA)) {
       objs = objs.filter((o) => o.D >= CERCA);
       objs.push(nuevo(Math.max(LEJOS, Math.max(...objs.map((o) => o.D)) + 2.6 + rnd() * 1.8)));
     }
-    dibujar(now - t0);
-    const tc = timecode(now - t0);
+    if (modoVideo) dibujarCajas();
+    else dibujar(now - t0);
+    const tc = timecode(modoVideo ? (clip.currentTime - det.ini) * 1000 : now - t0);
     if (tc !== tcPrevio && tcEl) { tcEl.textContent = tc; tcPrevio = tc; }
     if (corriendo) raf = requestAnimationFrame(cuadro);
   }
   let pausado = false;
-  function play() { if (corriendo || reduced || pausado) return; corriendo = true; ultimo = performance.now(); raf = requestAnimationFrame(cuadro); }
-  function pausa() { corriendo = false; cancelAnimationFrame(raf); }
+  function play() {
+    if (corriendo || reduced || pausado) return;
+    corriendo = true; ultimo = performance.now(); raf = requestAnimationFrame(cuadro);
+    if (clip && clip.src && clip.paused) clip.play().catch(() => {});
+  }
+  function pausa() { corriendo = false; cancelAnimationFrame(raf); if (clip && !clip.paused) clip.pause(); }
+
+  /* ---------- Video real con detecciones precalculadas ----------
+     Clip de dashcam de Pexels (licencia libre) y cajas de COCO-SSD calculadas
+     cuadro a cuadro sobre ese mismo clip con herramientas/detecciones.html.
+     Si el video no carga, sigue la escena simulada de arriba. */
+  const clip = $('.clip', wrap);
+  const modeloEl = $('.hud-modelo', wrap);
+  let modoVideo = false, det = null, pares = [];
+  const NOMBRES = { car: 'auto', truck: 'camión', bus: 'bus', person: 'persona', motorcycle: 'moto',
+    bicycle: 'bici', 'traffic light': 'semáforo', 'stop sign': 'pare' };
+  const COLOR = { car: '#38bdf8', truck: '#818cf8', bus: '#818cf8', person: '#34d399', motorcycle: '#34d399',
+    bicycle: '#34d399', 'traffic light': '#fbbf24', 'stop sign': '#fbbf24' };
+  const CLIP = 'https://videos.pexels.com/video-files/31901299/';
+  const fuenteClip = () => {
+    const w = wrap.clientWidth * Math.min(devicePixelRatio || 1, 2);
+    return CLIP + (w <= 900 ? '13588898_640_360' : w <= 1700 ? '13588900_960_540' : '13588901_1280_720') + '_30fps.mp4';
+  };
+  // El capó del propio auto sale como «auto»: se descarta (caja ancha pegada abajo)
+  const util = (b) => !(b[3] + b[5] > 0.9 && b[4] > 0.4);
+  const iou = (a, b) => {
+    const x1 = Math.max(a[2], b[2]), y1 = Math.max(a[3], b[3]);
+    const x2 = Math.min(a[2] + a[4], b[2] + b[4]), y2 = Math.min(a[3] + a[5], b[3] + b[5]);
+    const i = Math.max(0, x2 - x1) * Math.max(0, y2 - y1);
+    return i / (a[4] * a[5] + b[4] * b[5] - i || 1);
+  };
+  // Une cada caja con la del cuadro siguiente (misma clase, mayor solapamiento) para interpolar
+  function emparejar() {
+    const c = det.cuadros;
+    pares = c.slice(0, -1).map(([, A], i) => {
+      const B = c[i + 1][1], usados = new Set();
+      return A.map((a) => {
+        let mejor = -1, m = 0.15;
+        B.forEach((b, j) => { if (!usados.has(j) && b[0] === a[0]) { const v = iou(a, b); if (v > m) { m = v; mejor = j; } } });
+        if (mejor >= 0) usados.add(mejor);
+        return mejor;
+      });
+    });
+  }
+  function dibujarCajas() {
+    ctx.clearRect(0, 0, W, H);
+    const c = det.cuadros, t = clip.currentTime - det.ini;
+    let i = 0;
+    while (i < c.length - 2 && c[i + 1][0] <= t) i++;
+    const a = Math.max(0, Math.min(1, (t - c[i][0]) / ((c[i + 1][0] - c[i][0]) || 1)));
+    // Encuadre igual al del video (object-fit: cover, centrado)
+    const Dw = Math.max(W, H * det.w / det.h), Dh = Dw * det.h / det.w;
+    const ox = (W - Dw) / 2, oy = (H - Dh) / 2;
+    const tam = Math.max(10, Math.min(13, W / 70));
+    ctx.font = `600 ${tam}px "JetBrains Mono", ui-monospace, monospace`;
+    ctx.textBaseline = 'middle';
+    let n = 0;
+    c[i][1].forEach((b, k) => {
+      if (!util(b)) return;
+      const j = pares[i] ? pares[i][k] : -1, s = j >= 0 ? c[i + 1][1][j] : null;
+      const L = (p, q) => (s ? p + (q - p) * a : p);
+      const x = ox + L(b[2], s && s[2]) * Dw, y = oy + L(b[3], s && s[3]) * Dh;
+      const w = L(b[4], s && s[4]) * Dw, h = L(b[5], s && s[5]) * Dh;
+      const alfa = s ? 1 : 1 - a; // la que desaparece se apaga
+      if (w < 6 || alfa <= 0.05) return;
+      n++;
+      const col = COLOR[b[0]] || '#38bdf8';
+      ctx.globalAlpha = alfa;
+      ctx.strokeStyle = col; ctx.lineWidth = 1.5;
+      ctx.strokeRect(Math.round(x) + 0.5, Math.round(y) + 0.5, Math.round(w), Math.round(h));
+      if (w > 34) {
+        const txt = `${NOMBRES[b[0]] || b[0]} ${L(b[1], s && s[1]).toFixed(2)}`;
+        const th = tam + 7, tw = ctx.measureText(txt).width + 10;
+        ctx.fillStyle = col; ctx.fillRect(Math.round(x), Math.round(y - th), tw, th);
+        ctx.fillStyle = '#0b1220'; ctx.fillText(txt, Math.round(x) + 5, Math.round(y - th / 2) + 1);
+      }
+      ctx.globalAlpha = 1;
+    });
+    if (nEl && n !== nPrevio) nEl.textContent = nPrevio = n;
+  }
+  function activarVideo() {
+    modoVideo = true;
+    wrap.classList.add('con-video');
+    if (modeloEl) modeloEl.textContent = 'COCO-SSD';
+  }
+  const ahorro = navigator.connection && navigator.connection.saveData;
+  if (clip && !ahorro && window.fetch) {
+    fetch('js/detecciones.json').then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((d) => {
+      det = d; emparejar();
+      clip.addEventListener('error', () => { modoVideo = false; wrap.classList.remove('con-video'); if (modeloEl) modeloEl.textContent = 'SIM'; });
+      if (reduced) {
+        // Sin movimiento: un cuadro fijo del clip con sus cajas
+        clip.preload = 'auto';
+        clip.addEventListener('loadeddata', () => { clip.currentTime = det.ini + 2; }, { once: true });
+        clip.addEventListener('seeked', () => { activarVideo(); dibujarCajas(); }, { once: true });
+      } else {
+        clip.preload = 'auto';
+        clip.addEventListener('playing', () => { if (!modoVideo) activarVideo(); });
+        clip.addEventListener('loadedmetadata', () => { clip.currentTime = det.ini; }, { once: true });
+        if (corriendo && !pausado) clip.play().catch(() => {});
+      }
+      clip.src = fuenteClip();
+      if (!reduced && corriendo && !pausado) clip.play().catch(() => {});
+    }).catch(() => {});
+  }
 
   const pintarQuieto = () => dibujar(1200);
   if (reduced) {
@@ -324,7 +429,7 @@
   });
 
   let rT;
-  addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (medir() && !corriendo) pintarQuieto(); }, 120); });
+  addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (medir() && !corriendo) (modoVideo ? dibujarCajas() : pintarQuieto()); }, 120); });
 
   // Retícula de enfoque que sigue al puntero (solo mouse/trackpad)
   if (!reduced && matchMedia('(hover: hover) and (pointer: fine)').matches) {
