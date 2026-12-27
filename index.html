@@ -24,7 +24,7 @@
     <a class="logo" href="#top" aria-label="Nikolas, inicio">Nikolas<span>·CV</span></a>
     <div class="nav-links">
       <a href="#casos">Casos</a><a href="#proceso">Proceso</a>
-      <a href="#demo">Demo en vivo</a><a href="#contacto">Contacto</a>
+      <a href="#demo">Demo<span class="nav-corto"> en vivo</span></a><a href="#contacto">Contacto</a>
     </div>
   </div>
 </nav>
@@ -49,10 +49,11 @@
        Mientras no haya video, el visor muestra una simulación de detección dibujada en canvas. -->
   <div class="video-wrap visor"><div class="ratio">
     <canvas class="escena" aria-hidden="true"></canvas>
-    <div class="hud" aria-hidden="true">
-      <span class="hud-rec"><i></i>REC</span>
-      <span class="hud-tc">TC <b>00:00:00:00</b></span>
-      <span class="hud-der">YOLO <b class="hud-n">0</b> det</span>
+    <div class="hud">
+      <span class="hud-rec" aria-hidden="true"><i></i>REC</span>
+      <span class="hud-tc" aria-hidden="true">TC <b>00:00:00:00</b></span>
+      <span class="hud-der" aria-hidden="true">YOLO <b class="hud-n">0</b> det</span>
+      <button class="hud-pausa" type="button" aria-pressed="false">Pausar</button>
     </div>
     <span class="esq e1" aria-hidden="true"></span><span class="esq e2" aria-hidden="true"></span>
     <span class="esq e3" aria-hidden="true"></span><span class="esq e4" aria-hidden="true"></span>

@@ -96,16 +96,18 @@
       $('.b2', ap).animate([{ transform: 'none' }, { transform: 'translateY(101%)' }],
         { duration: 750, delay: 1000, easing: 'cubic-bezier(.77,0,.175,1)', fill: 'forwards' }),
     ];
-    let listo = false;
+    let listo = false, entro = false;
+    const entrar = () => { if (!entro) { entro = true; clearTimeout(tEntrar); entrarPortada(); } };
+    const tEntrar = setTimeout(entrar, 1150);
     const fin = () => {
       if (listo) return; listo = true;
       ap.remove();
-      removeEventListener('pointerdown', saltar); removeEventListener('keydown', saltar);
+      removeEventListener('keydown', saltar);
     };
-    const saltar = () => { anims.forEach((a) => a.finish()); };
-    addEventListener('pointerdown', saltar, { once: true });
+    // El toque se queda en la apertura (no activa lo que hay debajo) y la salta entera
+    const saltar = () => { anims.forEach((a) => a.finish()); entrar(); };
+    ap.addEventListener('pointerdown', saltar, { once: true });
     addEventListener('keydown', saltar, { once: true });
-    setTimeout(entrarPortada, 1150);
     anims[2].finished.then(fin, fin);
   }
 
@@ -128,7 +130,9 @@
   const rnd = () => ((semilla = (semilla * 16807) % 2147483647) - 1) / 2147483646;
 
   const LEJOS = 30, CERCA = 0.9, VEL = 4.2; // unidades de carretera
-  let W = 0, H = 0, dpr = 1, objs = [], recorrido = 0, deteccion = 0;
+  let W = 0, H = 0, dpr = 1, objs = [], recorrido = 0, deteccion = 0, nPrevio = -1;
+  const fondo = document.createElement('canvas'); // cielo y ciudad, pintados una vez por tamaño
+  const fctx = fondo.getContext('2d');
 
   function nuevo(D) {
     const c = CLASES[Math.floor(rnd() * CLASES.length)];
@@ -142,10 +146,30 @@
 
   function medir() {
     const r = cv.getBoundingClientRect();
-    dpr = Math.min(devicePixelRatio || 1, 2);
+    dpr = Math.min(devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.5 : 2);
+    const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+    // En Android la barra de direcciones dispara resize al hacer scroll: si no cambió, no se toca
+    if (w === cv.width && h === cv.height) return false;
     W = r.width; H = r.height;
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cv.width = fondo.width = w; cv.height = fondo.height = h;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pintarFondo();
+    return true;
+  }
+
+  function pintarFondo() {
+    const hy = H * (H > W ? 0.3 : 0.42);
+    const g = fctx.createLinearGradient(0, 0, 0, hy);
+    g.addColorStop(0, '#070c18'); g.addColorStop(1, '#14223d');
+    fctx.fillStyle = g; fctx.fillRect(0, 0, W, hy + 1);
+    fctx.fillStyle = '#0c1527';
+    let sx = 0; semillaCiudad = 3;
+    while (sx < W) {
+      const bw = 18 + rc() * 46, bh = 10 + rc() * H * 0.14;
+      fctx.fillRect(sx, hy - bh, bw - 3, bh); sx += bw;
+    }
+    fctx.fillStyle = '#080d18'; fctx.fillRect(0, hy, W, H - hy);
   }
 
   function dibujar(t) {
@@ -157,19 +181,8 @@
     const Y = (D) => hy + (H - hy) / D;
     const X = (x, D) => vx + (x * half) / D;
 
-    // Cielo nocturno y horizonte
-    const g = ctx.createLinearGradient(0, 0, 0, hy);
-    g.addColorStop(0, '#070c18'); g.addColorStop(1, '#14223d');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, hy + 1);
-    // Siluetas de ciudad (fijas)
-    ctx.fillStyle = '#0c1527';
-    let sx = 0; semillaCiudad = 3;
-    while (sx < W) {
-      const bw = 18 + rc() * 46, bh = 10 + rc() * H * 0.14;
-      ctx.fillRect(sx, hy - bh, bw - 3, bh); sx += bw;
-    }
-    // Suelo
-    ctx.fillStyle = '#080d18'; ctx.fillRect(0, hy, W, H - hy);
+    // Cielo, ciudad y suelo (prerenderizados)
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(fondo, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     // Calzada
     const rg = ctx.createLinearGradient(0, hy, 0, H);
     rg.addColorStop(0, '#1e2840'); rg.addColorStop(1, '#2a3550');
@@ -198,7 +211,8 @@
     deteccion = 0;
     ctx.font = `600 ${Math.max(10, Math.min(13, W / 60))}px "Chakra Petch", ui-monospace, sans-serif`;
     ctx.textBaseline = 'middle';
-    objs.slice().sort((a, b) => b.D - a.D).forEach((o) => {
+    objs.sort((a, b) => b.D - a.D);
+    objs.forEach((o) => {
       if (o.D > LEJOS || o.D < CERCA) return;
       const cx = X(o.X, o.D), cy = Y(o.D);
       const s = (o.tam * half) / o.D; // tamaño en pantalla
@@ -258,14 +272,10 @@
     ctx.fillStyle = sg; ctx.fillRect(0, ly - 40, W, 40);
     ctx.fillStyle = 'rgba(56,189,248,.45)'; ctx.fillRect(0, ly, W, 1);
 
-    // Viñeta
-    const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
-    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.55)');
-    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
-
-    if (nEl) nEl.textContent = deteccion;
+    // (la viñeta va en CSS, sobre el canvas)
+    if (nEl && deteccion !== nPrevio) nEl.textContent = nPrevio = deteccion;
   }
-  let semillaCiudad = 3;
+  var semillaCiudad = 3;
   const rc = () => ((semillaCiudad = (semillaCiudad * 48271) % 2147483647) - 1) / 2147483646;
 
   function timecode(ms) {
@@ -289,7 +299,8 @@
     if (tc !== tcPrevio && tcEl) { tcEl.textContent = tc; tcPrevio = tc; }
     if (corriendo) raf = requestAnimationFrame(cuadro);
   }
-  function play() { if (corriendo || reduced) return; corriendo = true; ultimo = performance.now(); raf = requestAnimationFrame(cuadro); }
+  let pausado = false;
+  function play() { if (corriendo || reduced || pausado) return; corriendo = true; ultimo = performance.now(); raf = requestAnimationFrame(cuadro); }
   function pausa() { corriendo = false; cancelAnimationFrame(raf); }
 
   const pintarQuieto = () => dibujar(1200);
@@ -302,8 +313,18 @@
       else if (wrap.getBoundingClientRect().bottom > 0) play();
     });
   }
+  // Botón Pausar del HUD: detiene la escena, el REC y el grano hasta que se reanude
+  const btnPausa = $('.hud-pausa', wrap);
+  if (btnPausa) btnPausa.addEventListener('click', () => {
+    pausado = !pausado;
+    btnPausa.setAttribute('aria-pressed', pausado);
+    btnPausa.textContent = pausado ? 'Reanudar' : 'Pausar';
+    document.documentElement.classList.toggle('quieto', pausado);
+    pausado ? pausa() : play();
+  });
+
   let rT;
-  addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { medir(); if (!corriendo) pintarQuieto(); }, 120); });
+  addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (medir() && !corriendo) pintarQuieto(); }, 120); });
 
   // Retícula de enfoque que sigue al puntero (solo mouse/trackpad)
   if (!reduced && matchMedia('(hover: hover) and (pointer: fine)').matches) {
