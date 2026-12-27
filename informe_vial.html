@@ -7,6 +7,7 @@
  body{font-family:Arial,sans-serif;margin:0} #map{height:60vh}
  .panel{padding:16px 24px} table{border-collapse:collapse;width:100%;font-size:13px}
  td,th{border:1px solid #ddd;padding:4px 8px} th{background:#1F4E79;color:#fff}
+ tbody tr{cursor:pointer} tbody tr:hover{background:#f2f6fb} tbody tr.sel{background:#dbe8f6}
  .chip{display:inline-block;padding:4px 12px;margin:4px;border-radius:12px;background:#eee;border:1px solid transparent;font:inherit;font-size:14px;cursor:pointer}
  .chip.on{background:#1F4E79;color:#fff} .chip.total{cursor:default;background:#f7f7f7;border-color:#ddd}
  .controles{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:8px;font-size:14px}
@@ -19,7 +20,7 @@
 </style></head><body>
 <div class="panel"><h2>Informe de Inspección Vial — Detección Automática de Deterioro</h2>
 <div id="chips"></div>
-<p class="ayuda">Toca una clase para mostrarla u ocultarla.</p>
+<p class="ayuda">Toca una clase para mostrarla u ocultarla. Toca una fila de la tabla para verla en el mapa.</p>
 <div class="controles">
   <label>Severidad mínima: <input type="range" id="sevmin" min="0" step="0.5"> <b id="sevval">0</b></label>
   <button class="btn" id="todas" type="button">Mostrar todas</button>
@@ -71,7 +72,8 @@ dets.forEach(d => {
   d.marker = L.circleMarker([d.lat, d.lon],
     {radius:8, color:d.color, fillColor:d.color, fillOpacity:0.8})
     .bindPopup(`<b>${esc(d.clase)}</b><br>Severidad: ${d.sev}<br>Confianza: ${d.conf}` +
-      `<br><img src="${esc(d.img)}" width="200" alt="" onerror="this.remove()">`);
+      `<br><img src="${esc(d.img)}" width="200" alt="" onerror="this.remove()">`)
+    .on('click', () => marcarFila(d));
 });
 
 const slider = $('sevmin');
@@ -101,6 +103,12 @@ function render(){
   $('conteo').textContent = v.length === dets.length ? '' : `(${v.length} de ${dets.length})`;
 }
 
+function marcarFila(d){
+  document.querySelectorAll('#filas tr.sel').forEach(tr => tr.classList.remove('sel'));
+  const tr = document.querySelector(`#filas tr[data-n="${d.n}"]`);
+  if (tr) tr.classList.add('sel');
+}
+
 $('chips').addEventListener('click', e => {
   const b = e.target.closest('button[data-c]'); if (!b) return;
   const c = b.dataset.c;
@@ -110,6 +118,14 @@ $('chips').addEventListener('click', e => {
 slider.addEventListener('input', () => { map.closePopup(); render(); });
 $('todas').addEventListener('click', () => {
   clases.forEach(c => activas.add(c)); slider.value = 0; map.closePopup(); render();
+});
+$('filas').addEventListener('click', e => {
+  const tr = e.target.closest('tr[data-n]'); if (!tr) return;
+  const d = dets.find(x => x.n === +tr.dataset.n);
+  marcarFila(d);
+  $('map').scrollIntoView({behavior:'smooth', block:'start'});
+  map.flyTo([d.lat, d.lon], 17, {duration:0.6});
+  map.once('moveend', () => d.marker.openPopup());
 });
 render();
 </script></body></html>
