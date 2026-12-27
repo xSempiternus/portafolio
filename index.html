@@ -39,6 +39,7 @@
   <div class="presenta">
     <div class="lema">
       <p class="frase">Ingeniero físico. Enseño a las máquinas a medir el mundo, y a decir cuándo no están seguras.</p>
+      <p class="oficio">Valido modelos de riesgo para la banca y construyo visión por computador, agentes de IA, software y 3D.</p>
       <p class="acciones">
         <a class="boton" href="#proyectos">Ver proyectos</a>
         <a class="boton hueco" href="https://wa.me/56965840158?text=Hola%20Nicol%C3%A1s%2C%20vi%20tu%20portafolio" rel="noopener">Escribir por WhatsApp</a>
@@ -59,222 +60,105 @@
 </header>
 
 <main>
-<div class="espectro" id="proyectos" role="navigation" aria-label="Proyectos destacados">
-  <a href="#nova" style="--c:var(--lila)"><b>NOVA</b><span>Salud para astronautas</span></a>
-  <a href="#bermguard" style="--c:var(--mina)"><b>BermGuard</b><span>Seguridad en minería</span></a>
-  <a href="#valida" style="--c:var(--papel)"><b>VALIDA</b><span>Citas que se comprueban</span></a>
-  <a href="#fidelya" style="--c:var(--rosa)"><b>Fidelya</b><span>IA para restaurantes</span></a>
-  <a href="#asistencia" style="--c:var(--cancha)"><b>Asistencia facial</b><span>Llegar y quedar presente</span></a>
-  <a href="#turbiedad" style="--c:var(--agua)"><b>Turbiedad</b><span>Agua vista con cámara</span></a>
-</div>
-
-<!-- NOVA -->
-<section class="acto" id="nova" style="--c:var(--lila)">
-  <h2 class="ajusta">NOVA</h2>
-  <div class="rejilla">
-    <figure class="m8">
-      <video data-v poster="media/nova-ocular.webp" src="media/nova-ocular.mp4" width="1120" height="630" aria-label="El módulo ocular de NOVA sigue los ojos de Nicolás y cuenta sus parpadeos"></video>
-      <figcaption>El módulo ocular corriendo sobre un video mío, con el código real.</figcaption>
-    </figure>
-    <div class="t4">
-      <p class="grande">Un médico de a bordo para astronautas.</p>
-      <p>Primer lugar, categoría intermedia, NASA Space Apps Chile 2026, con el equipo B&amp;N. Hoy es nominado global.</p>
-      <figure class="mini">
-        <video data-v poster="media/nova-rcp.webp" src="media/nova-rcp.mp4" width="600" height="338" aria-label="Guía de reanimación en realidad aumentada"></video>
-        <figcaption>Guía de reanimación en realidad aumentada, trabajo del equipo.</figcaption>
-      </figure>
+<section class="visor" id="proyectos" aria-label="Proyectos">
+  <div class="marco">
+    <div class="lista" id="lista">
+      <a href="#nova" id="t-nova"><b>NOVA</b><span>Salud para astronautas</span></a>
+      <a href="#bermguard" id="t-bermguard"><b>BermGuard</b><span>Seguridad en minería</span></a>
+      <a href="#asistencia" id="t-asistencia"><b>Asistencia facial</b><span>Saber quién llegó</span></a>
+      <a href="#fidelya" id="t-fidelya"><b>Fidelya</b><span>IA para restaurantes</span></a>
+      <a href="#tuneles" id="t-tuneles"><b>Filtraciones en túneles</b><span>Infraestructura</span></a>
+      <a href="#valida" id="t-valida"><b>VALIDA</b><span>Riesgo y documentos</span></a>
+      <a href="#turbiedad" id="t-turbiedad"><b>Turbiedad</b><span>Mi tesis, agua</span></a>
+      <a href="#ada" id="t-ada"><b>ADA Work</b><span>Agentes de IA</span></a>
+      <a href="#nous" id="t-nous"><b>Nous Diseño</b><span>Sitio web</span></a>
     </div>
+    <article class="panel" id="nova">
+      <figure class="escena"><video data-v poster="media/nova-ocular.webp" src="media/nova-ocular.mp4" width="1120" height="630" aria-label="El módulo ocular de NOVA sigue los ojos de Nicolás y cuenta sus parpadeos"></video><figcaption>El módulo ocular sobre un video mío, con el código real.</figcaption></figure>
+      <div class="titular"><div><h3>NOVA</h3><p class="que">Un médico de a bordo para astronautas. Primer lugar, categoría intermedia, NASA Space Apps Chile 2026, y hoy nominado global.</p></div><p class="cifra"><b>8 ms</b><span>por cuadro, sin tarjeta gráfica</span></p></div>
+      <dl class="ficha"><div><dt>Mi parte</dt><dd>La visión por computador y el gemelo digital en tiempo real, unidos al sistema 3D de Benjamín Campos.</dd></div><div><dt>Lo comprobado</dt><dd>Parpadeo y apertura del ojo, siempre contra la línea base de cada persona.</dd></div><div><dt>Lo que falta</dt><dd>Validación clínica. El gemelo se prueba con datos simulados. NOVA avisa, no diagnostica.</dd></div></dl>
+      <p class="ver"><a href="https://github.com/4mser/nova">Repositorio del equipo</a></p>
+    </article>
+    <article class="panel" id="bermguard">
+      <figure class="escena"><video data-v poster="media/bermguard.webp" src="media/bermguard.mp4" width="720" height="404" aria-label="Camión y bulldozer detectados en un botadero, con el borde del pretil dibujado"></video><figcaption>Videos de prueba generados con IA. Las detecciones son del sistema.</figcaption></figure>
+      <div class="titular"><div><h3>BermGuard</h3><p class="que">Mide el pretil que evita que un camión caiga, y la distancia entre máquinas, de día y de noche.</p></div><p class="cifra"><b>88 %</b><span>de los camiones encontrados; el rango real va de 77 a 97</span></p></div>
+      <dl class="ficha"><div><dt>Mi parte</dt><dd>Todo: el detector propio, la medición del pretil, la evaluación y el empaquetado.</dd></div><div><dt>Lo comprobado</dt><dd>Video que el detector nunca vio, a 15 cuadros por segundo: casi el doble que el modelo anterior.</dd></div><div><dt>Lo que falta</dt><dd>Con el umbral de operación todavía no detecta al bulldozer.</dd></div></dl>
+      <p class="ver"><a href="https://github.com/xSempiternus/BermGuard">Código e informe</a></p>
+    </article>
+    <article class="panel" id="asistencia">
+      <figure class="escena"><video data-v poster="media/asistencia.webp" src="media/asistencia.mp4" width="1080" height="676" aria-label="Inscripción de una persona y reconocimiento en vivo"></video><figcaption>La aplicación real con datos de prueba. La cara es la mía.</figcaption></figure>
+      <div class="titular"><div><h3>Asistencia facial</h3><p class="que">Miras la cámara y quedas presente. Para empresas, hoteles, cocinas o escuelas.</p></div><p class="cifra"><b>97,5 %</b><span>de acierto y ninguna persona confundida con otra</span></p></div>
+      <dl class="ficha"><div><dt>Mi parte</dt><dd>El sistema completo: inscripción, reconocimiento y panel del equipo.</dd></div><div><dt>Lo comprobado</dt><dd>735 comparaciones, con 4 modelos y 3 detectores.</dd></div><div><dt>Lo que falta</dt><dd>Más gente. La muestra fue de 13 personas, así que aún no representa el uso diario.</dd></div></dl>
+    </article>
+    <article class="panel" id="fidelya">
+      <figure class="escena"><video data-v poster="media/fidelya.webp" src="media/fidelya.mp4" width="1000" height="562" aria-label="Carta digital de Fidelya en tres teléfonos"></video><figcaption>La carta digital de demostración.</figcaption></figure>
+      <div class="titular"><div><h3>Fidelya</h3><p class="que">Carta con QR, pedido desde la mesa, puntos y una IA que hace volver a los clientes.</p></div><p class="cifra"><b>Cofundador</b><span>y director científico</span></p></div>
+      <dl class="ficha"><div><dt>Mi parte</dt><dd>La inteligencia: AURA Analytics, el asistente AMBAR y Content Studio.</dd></div><div><dt>Qué hace</dt><dd>AURA Analytics detecta qué clientes se están yendo y propone qué hacer.</dd></div><div><dt>También</dt><dd>La mascota 3D y los videos promocionales.</dd></div></dl>
+      <p class="ver"><a href="https://fidelya.cl">Sitio de Fidelya</a> <a href="https://demo.fidelya.cl">Probar la carta</a></p>
+    </article>
+    <article class="panel" id="tuneles">
+      <figure class="escena"><video data-v poster="media/tunel.webp" src="media/tunel.mp4" width="960" height="540" aria-label="Recreación sintética de un túnel con filtraciones marcadas"></video><figcaption>Recreación en Blender. El video real es de la empresa y no se publica.</figcaption></figure>
+      <div class="titular"><div><h3>Filtraciones en túneles</h3><p class="que">Encuentra humedad en el video de un túnel y arma una lista ordenada por gravedad.</p></div><p class="cifra"><b>3 niveles</b><span>de gravedad: leve, severa y crítica</span></p></div>
+      <dl class="ficha"><div><dt>Mi parte</dt><dd>Etiquetar los ejemplos a mano y entrenar el detector.</dd></div><div><dt>Qué entrega</dt><dd>Cada detección queda con su minuto, su posición y su gravedad.</dd></div><div><dt>Lo que falta</dt><dd>Compararlo con un conteo humano. Hasta entonces no declaro una precisión.</dd></div></dl>
+    </article>
+    <article class="panel" id="valida">
+      <figure class="escena"><ol class="citas" id="citas" role="img" aria-label="32 citas falsas, todas rechazadas"></ol><figcaption>Cada hoja es una cita falsa que le presenté.</figcaption></figure>
+      <div class="titular"><div><h3>VALIDA</h3><p class="que">Compara un documento con la norma, y no cita nada que no haya comprobado.</p></div><p class="cifra"><b>0 de 32</b><span>citas falsas aceptadas</span></p></div>
+      <dl class="ficha"><div><dt>Mi parte</dt><dd>Proyecto propio. Nace de lo que aprendí validando modelos de riesgo para la banca.</dd></div><div><dt>Lo comprobado</dt><dd>También encontró 14 de 14 defectos en un documento ficticio.</dd></div><div><dt>Lo que falta</dt><dd>Una evaluación independiente. Hasta ahora la prueba la diseñé yo.</dd></div></dl>
+    </article>
+    <article class="panel" id="turbiedad">
+      <figure class="escena"><ol class="vasos" id="vasos" role="img" aria-label="20 fotos de prueba, 19 acertadas"></ol><figcaption>Dibujo ilustrativo: cada vaso es una foto de prueba.</figcaption></figure>
+      <div class="titular"><div><h3>Turbiedad</h3><p class="que">¿Qué tan sucia está el agua? Lo responde una foto.</p></div><p class="cifra"><b>19 de 20</b><span>fotos de prueba acertadas</span></p></div>
+      <dl class="ficha"><div><dt>Mi parte</dt><dd>Toda la etapa experimental: montaje, muestras y fotografías.</dd></div><div><dt>Lo comprobado</dt><dd>118 imágenes en total.</dd></div><div><dt>Lo que falta</dt><dd>Muchas más muestras. El artículo quedó como manuscrito no publicado.</dd></div></dl>
+    </article>
+    <article class="panel" id="ada">
+      <figure class="escena"><img src="media/ada.webp" width="1100" height="688" loading="lazy" alt="ADA Work con tres sesiones de trabajo abiertas y el panel de tareas"><figcaption>Captura con datos de demostración.</figcaption></figure>
+      <div class="titular"><div><h3>ADA Work</h3><p class="que">Mi plataforma para dirigir varios agentes de IA a la vez, con memoria propia.</p></div><p class="cifra"><b>Híbrido</b><span>la base de ADA, adaptada a mi forma de trabajar</span></p></div>
+      <dl class="ficha"><div><dt>Mi parte</dt><dd>Tareas, reglas y aprendizaje dentro de la misma plataforma.</dd></div><div><dt>La base</dt><dd>Construida sobre <a href="https://github.com/4mser/ada">ADA</a>, de Nicolás Moreno.</dd></div><div><dt>Cómo aprende</dt><dd>Propone reglas a partir de lo que corrijo, y solo valen si las apruebo.</dd></div></dl>
+    </article>
+    <article class="panel" id="nous">
+      <figure class="escena"><video data-v poster="media/nous.webp" src="media/nous.mp4" width="1000" height="562" aria-label="Recorrido por el sitio de Nous Diseño"></video><figcaption>Recorrido por la versión de muestra.</figcaption></figure>
+      <div class="titular"><div><h3>Nous Diseño</h3><p class="que">Sitio para un estudio de diseño editorial y gráfico, con su galería de trabajos.</p></div><p class="cifra"><b>Sin framework</b><span>HTML, CSS y JavaScript</span></p></div>
+      <dl class="ficha"><div><dt>Mi parte</dt><dd>Diseño, código y la animación de entrada.</dd></div><div><dt>Qué incluye</dt><dd>Portada, galería que se filtra por área, nosotros y clientes.</dd></div><div><dt>Lo que falta</dt><dd>Publicarlo en su dominio propio.</dd></div></dl>
+      <p class="ver"><a href="https://claude.ai/artifact/DWiBWbY1ojXrigWNtpdx4o">Ver la muestra</a></p>
+    </article>
   </div>
-  <dl class="ficha">
-    <div><dt>Mi parte</dt><dd>La visión por computador y el gemelo digital en tiempo real, unidos al sistema 3D de Benjamín Campos.</dd></div>
-    <div><dt>Lo medido</dt><dd>Cerca de 8 milisegundos por cuadro, sin tarjeta gráfica. Compara a cada persona con su propia línea base.</dd></div>
-    <div><dt>Lo que falta</dt><dd>Validación clínica. El gemelo aún se prueba con datos simulados. NOVA avisa, no diagnostica.</dd></div>
-  </dl>
-  <p class="ver"><a href="https://github.com/4mser/nova">Repositorio del equipo</a></p>
+  <p class="tambien"><b>También:</b> <a href="https://github.com/xSempiternus/widget-git/releases/latest">Brew</a>, para guardar cambios de varios proyectos desde VS Code. <b>VideoRoom</b>, que convierte tomas del celular en un cover sincronizado. <b>Contiva</b>, software contable donde apoyo el desarrollo con agentes.</p>
 </section>
 
-<!-- BERMGUARD -->
-<section class="acto" id="bermguard" style="--c:var(--mina)">
-  <h2 class="ajusta">BermGuard</h2>
-  <div class="rejilla inversa">
-    <div class="t4">
-      <p class="grande">Mide el pretil que evita que un camión caiga, y la distancia entre máquinas.</p>
-      <p>Una prueba técnica convertida en visión para minería a rajo abierto, de día y de noche.</p>
-      <figure class="medida" aria-label="Recall en camiones: 0,88, con intervalo de confianza del 95 % entre 0,77 y 0,97">
-        <div class="escala"><i class="rango"></i><i class="punto"></i></div>
-        <div class="marcas"><span>0</span><span>0,5</span><span>1</span></div>
-        <figcaption>Encuentra 88 de cada 100 camiones en video que nunca vio. El rango real está entre 77 y 97.</figcaption>
-      </figure>
-    </div>
-    <figure class="m8">
-      <video data-v poster="media/bermguard.webp" src="media/bermguard.mp4" width="720" height="404" aria-label="Camión y bulldozer detectados en un botadero, con el borde del pretil dibujado"></video>
-      <figcaption>Videos de prueba generados con IA. Las detecciones son del sistema.</figcaption>
-    </figure>
-  </div>
-  <dl class="ficha">
-    <div><dt>Mi parte</dt><dd>Todo: el detector propio, la medición del pretil, la evaluación y el empaquetado.</dd></div>
-    <div><dt>Lo medido</dt><dd>15 cuadros por segundo, casi el doble que el modelo anterior.</dd></div>
-    <div><dt>Lo que falta</dt><dd>Con el umbral de operación todavía no detecta al bulldozer. Está escrito en el informe, no escondido.</dd></div>
-  </dl>
-  <p class="ver"><a href="https://github.com/xSempiternus/BermGuard">Código e informe de BermGuard</a></p>
-</section>
-
-<!-- VALIDA -->
-<section class="acto" id="valida" style="--c:var(--papel)">
-  <h2 class="ajusta">VALIDA</h2>
-  <div class="rejilla">
-    <figure class="m8 citas" aria-label="32 citas falsas presentadas, ninguna aceptada">
-      <ol id="citas" aria-hidden="true"></ol>
-      <figcaption>Le presenté 32 citas falsas. No aceptó ninguna.</figcaption>
-    </figure>
-    <div class="t4">
-      <p class="grande">Compara un documento con la norma, y no cita nada que no haya comprobado.</p>
-      <p>La IA propone; un programa busca cada cita en el texto original. Si no está, no pasa. Nace de lo que aprendí validando modelos de riesgo para la banca.</p>
-    </div>
-  </div>
-  <dl class="ficha">
-    <div><dt>Mi parte</dt><dd>Proyecto propio, de la idea a la aplicación de escritorio.</dd></div>
-    <div><dt>Lo medido</dt><dd>0 de 32 citas falsas aceptadas y 14 de 14 defectos encontrados en un documento ficticio.</dd></div>
-    <div><dt>Lo que falta</dt><dd>Una evaluación independiente. Hasta ahora la prueba la diseñé yo.</dd></div>
-  </dl>
-</section>
-
-<!-- FIDELYA -->
-<section class="acto" id="fidelya" style="--c:var(--rosa)">
-  <h2 class="ajusta">Fidelya</h2>
-  <div class="rejilla">
-    <figure class="m8">
-      <video data-v poster="media/fidelya.webp" src="media/fidelya.mp4" width="1000" height="562" aria-label="Carta digital de Fidelya en tres teléfonos"></video>
-      <figcaption>La carta digital de demostración.</figcaption>
-    </figure>
-    <div class="t4 con-aura">
-      <p class="grande">Restaurantes que conocen a sus clientes y los hacen volver.</p>
-      <p>Carta con QR, pedido desde la mesa, puntos y una IA que recomienda. Soy cofundador y director científico.</p>
-      <video class="aura" data-v poster="media/aura.webp" src="media/aura.mp4" width="640" height="640" aria-label="AURA, la mascota 3D de Fidelya"></video>
-    </div>
-  </div>
-  <dl class="ficha">
-    <div><dt>AURA Analytics</dt><dd>Un agente que diseñé y construí: detecta qué clientes se están yendo y propone qué hacer.</dd></div>
-    <div><dt>AMBAR</dt><dd>El asistente que responde las dudas de los dueños de locales.</dd></div>
-    <div><dt>Content Studio</dt><dd>Produce reels y publicidad con el estilo de cada marca.</dd></div>
-  </dl>
-  <p class="ver"><a href="https://fidelya.cl">Sitio de Fidelya</a> <a href="https://demo.fidelya.cl">Probar la carta</a></p>
-</section>
-
-<!-- ASISTENCIA -->
-<section class="acto" id="asistencia" style="--c:var(--cancha)">
-  <h2 class="ajusta">Asistencia facial</h2>
-  <div class="rejilla inversa">
-    <div class="t4">
-      <p class="grande">Miras la cámara y quedas presente.</p>
-      <p>Para cualquier lugar donde importa saber quién llegó: empresas, hoteles, cocinas, colegios. La primera versión funciona en escuelas de fútbol.</p>
-    </div>
-    <figure class="m8">
-      <video data-v poster="media/asistencia.webp" src="media/asistencia.mp4" width="1080" height="676" aria-label="Inscripción de una persona y reconocimiento en vivo"></video>
-      <figcaption>La aplicación real con datos de prueba. La cara es la mía.</figcaption>
-    </figure>
-  </div>
-  <dl class="ficha">
-    <div><dt>Mi parte</dt><dd>El sistema completo: inscripción, reconocimiento y panel del equipo.</dd></div>
-    <div><dt>Lo medido</dt><dd>97,5 % de acierto y ninguna persona confundida con otra, en 735 comparaciones.</dd></div>
-    <div><dt>Lo que falta</dt><dd>Más gente. La muestra fue de 13 personas, así que aún no representa el uso diario.</dd></div>
-  </dl>
-</section>
-
-<!-- TURBIEDAD -->
-<section class="acto" id="turbiedad" style="--c:var(--agua)">
-  <h2 class="ajusta">Turbiedad</h2>
-  <div class="rejilla">
-    <figure class="m8 vasos" aria-label="De 20 fotos de prueba, el modelo acertó 19">
-      <ol id="vasos" aria-hidden="true"></ol>
-      <figcaption>Cada vaso es una foto de prueba. El modelo acertó 19 de 20. Dibujo ilustrativo.</figcaption>
-    </figure>
-    <div class="t4">
-      <p class="grande">¿Qué tan sucia está el agua? Lo responde una foto.</p>
-      <p>Mi tesis de ingeniería física. Aquí empezó todo: una cámara haciendo parte del trabajo de un instrumento de laboratorio.</p>
-    </div>
-  </div>
-  <dl class="ficha">
-    <div><dt>Mi parte</dt><dd>Toda la etapa experimental: montaje, muestras y fotografías.</dd></div>
-    <div><dt>Lo medido</dt><dd>19 aciertos en 20 fotos de prueba, con 118 imágenes en total.</dd></div>
-    <div><dt>Lo que falta</dt><dd>Muchas más muestras. El artículo quedó como manuscrito no publicado.</dd></div>
-  </dl>
-</section>
-
-<!-- MÁS TRABAJO -->
-<section class="mas" id="mas">
-  <h2>También construí</h2>
-  <div class="doble">
-    <figure>
-      <video data-v poster="media/tunel.webp" src="media/tunel.mp4" width="960" height="540" aria-label="Recreación sintética de un túnel con filtraciones marcadas"></video>
-      <figcaption><b>Filtraciones en túneles.</b> Un detector que encuentra humedad y la ordena por gravedad. Lo que ves es una recreación en Blender: el video real es de la empresa y no se publica.</figcaption>
-    </figure>
-    <figure>
-      <img src="media/ada.webp" width="1100" height="688" loading="lazy" alt="ADA Work con tres sesiones de trabajo abiertas y el panel de tareas">
-      <figcaption><b>ADA Work.</b> Mi plataforma para dirigir varios agentes de IA a la vez, con memoria y reglas que solo valen si las apruebo. Construida sobre <a href="https://github.com/4mser/ada">ADA</a>, de Nicolás Moreno. Datos de demostración.</figcaption>
-    </figure>
-  </div>
-  <ul class="lista">
-    <li><b>VideoRoom</b><p>Convierte tomas del celular en un cover sincronizado, mezclado y con letra, sin subir nada a internet.</p></li>
-    <li><b>Brew</b><p>Extensión de VS Code para guardar y subir cambios de varios proyectos de un vistazo.</p><a href="https://github.com/xSempiternus/widget-git/releases/latest">Instalar Brew</a></li>
-    <li><b>Nous Diseño</b><p>Sitio en preparación para un estudio de diseño editorial y gráfico.</p><a href="https://claude.ai/artifact/DWiBWbY1ojXrigWNtpdx4o">Ver la muestra</a></li>
-    <li><b>Contiva</b><p>Software contable chileno. Apoyo técnico y desarrollo con agentes, junto a un equipo de auditoría.</p></li>
-  </ul>
-</section>
-
-<!-- CINE -->
 <section class="cine" id="cine">
-  <h2 class="ajusta">Luces, 3D, acción</h2>
-  <div class="sala">
-    <figure class="v1"><video data-v poster="media/perfume-gio.webp" src="media/perfume-gio.mp4" width="540" height="960" aria-label="Anuncio 3D de un perfume bajo el agua"></video><figcaption>Anuncio para Perfumería Richardson</figcaption></figure>
-    <figure class="h1"><video data-v poster="media/balon.webp" src="media/balon.mp4" width="960" height="540" aria-label="Un balón animado salta en un escenario con luces"></video><figcaption>Mascota y tráiler para una copa de fútbol</figcaption></figure>
-    <figure class="v2"><video data-v poster="media/perfume-bleu.webp" src="media/perfume-bleu.mp4" width="540" height="960" aria-label="Anuncio 3D de un perfume sobre un tronco"></video><figcaption>Anuncio para Perfumería Richardson</figcaption></figure>
-    <figure class="c1"><video data-v poster="media/roses.webp" src="media/roses.mp4" width="720" height="716" aria-label="Siluetas de una pareja junto a una ventana de noche"></video><figcaption>Video para mi cover de «Coming Up Roses»</figcaption></figure>
-    <figure class="c2"><video data-v poster="media/nova-mascota.webp" src="media/nova-mascota.mp4" width="640" height="640" aria-label="Mascota de NOVA"></video><figcaption>La mascota de NOVA, trabajo del equipo</figcaption></figure>
+  <h2>3D y video</h2>
+  <div class="tira">
+    <figure style="--r:.5625"><video data-v poster="media/perfume-gio.webp" src="media/perfume-gio.mp4" width="540" height="960" aria-label="Anuncio 3D de un perfume bajo el agua"></video><figcaption>Perfumería Richardson</figcaption></figure>
+    <figure style="--r:1.7778"><video data-v poster="media/balon.webp" src="media/balon.mp4" width="960" height="540" aria-label="Un balón animado salta en un escenario con luces"></video><figcaption>Mascota y tráiler para una copa de fútbol</figcaption></figure>
+    <figure style="--r:.5625"><video data-v poster="media/perfume-bleu.webp" src="media/perfume-bleu.mp4" width="540" height="960" aria-label="Anuncio 3D de un perfume sobre un tronco"></video><figcaption>Perfumería Richardson</figcaption></figure>
+    <figure style="--r:1.0028"><video data-v poster="media/roses.webp" src="media/roses.mp4" width="720" height="718" aria-label="Siluetas de una pareja junto a una ventana de noche"></video><figcaption>Mi cover de «Coming Up Roses»</figcaption></figure>
+    <figure style="--r:1"><video data-v poster="media/aura.webp" src="media/aura.mp4" width="640" height="640" aria-label="AURA, mascota 3D de Fidelya"></video><figcaption>AURA, mascota de Fidelya</figcaption></figure>
   </div>
   <p class="nota">Modelado y animación en Blender. Los perfumes son marcas de sus dueños; las piezas son de la tienda, no oficiales.</p>
 </section>
 
-<!-- DIVULGACIÓN -->
-<section class="divulga" id="divulgacion">
-  <h2>Física que se puede tocar</h2>
-  <div class="libros">
-    <a href="https://xsempiternus.github.io/divulgacion/la-flecha-del-tiempo/">
-      <img src="media/frasco.webp" width="720" height="871" loading="lazy" alt="Un frasco con gas y su curva de entropía">
-      <b>La flecha del tiempo</b><span>Por qué el café se enfría y nadie recuerda el mañana. Con tres experimentos.</span></a>
-    <a href="https://xsempiternus.github.io/divulgacion/el-efecto-mariposa/">
-      <img src="media/pendulos.webp" width="720" height="834" loading="lazy" alt="El trazo de dos péndulos dobles que se separan">
-      <b>El efecto mariposa</b><span>Por qué no se puede predecir el clima de dentro de un mes. Con tres experimentos.</span></a>
-  </div>
-</section>
-
-<!-- HISTORIA -->
 <section class="historia" id="historia">
-  <h2>La física me enseñó a medir. El riesgo, a desconfiar de lo medido. El software, a hacerlo útil.</h2>
-  <ol>
-    <li><b>Medir</b><p>Estudié ingeniería física en la Universidad Andrés Bello. Montar, calibrar y no creer en un número sin su error.</p></li>
-    <li><b>Ver</b><p>En 2024, en mi tesis, una cámara aprendió a estimar la turbiedad del agua. Después llevé la idea a túneles.</p></li>
-    <li><b>Dudar</b><p>Desde 2025 valido modelos de riesgo de crédito para la banca. Mi trabajo es buscar dónde fallan.</p></li>
-    <li><b>Construir</b><p>Ese mismo año cofundé Fidelya, donde la IA la usan personas y no solo un informe.</p></li>
-    <li><b>Unir todo</b><p>En 2026, con B&amp;N, ganamos con NOVA. BermGuard publica sus fallas y VALIDA no acepta una cita sin comprobarla.</p></li>
-  </ol>
-</section>
-
-<!-- SERVICIO -->
-<section class="servicio" id="servicio">
-  <div class="srv-texto">
-    <h2>Si ya grabas video, puedo medir algo en él</h2>
-    <p>Caminos, líneas de producción, faenas, locales. Partimos por una pregunta concreta y acordamos cómo sabremos si funcionó.</p>
-    <p>Este es un ejemplo de informe final. Filtra los daños, toca una fila y míralo en el mapa. Los datos son inventados.</p>
+  <div>
+    <h2>La física me enseñó a medir. El riesgo, a desconfiar de lo medido. El software, a hacerlo útil.</h2>
+    <ol>
+      <li><b>2024</b><p>Egreso de Ingeniería Física, Universidad Andrés Bello. En la tesis, una cámara estima la turbiedad del agua. Después llevé la idea a túneles.</p></li>
+      <li><b>2025</b><p>Consultor en Management Solutions: valido modelos de riesgo de crédito para la banca. Ese mismo año cofundé Fidelya.</p></li>
+      <li><b>2026</b><p>Visión por computador en B&amp;N Solutions. Con ese equipo ganamos con NOVA.</p></li>
+    </ol>
   </div>
-  <iframe src="informe_vial.html" title="Informe de ejemplo de inspección vial, con datos inventados" loading="lazy"></iframe>
+  <div class="divulga" id="divulgacion">
+    <h2>Física que se puede tocar</h2>
+    <a href="https://xsempiternus.github.io/divulgacion/la-flecha-del-tiempo/"><img src="media/frasco.webp" width="720" height="871" loading="lazy" alt=""><span><b>La flecha del tiempo</b>Por qué el café se enfría y nadie recuerda el mañana.</span></a>
+    <a href="https://xsempiternus.github.io/divulgacion/el-efecto-mariposa/"><img src="media/pendulos.webp" width="720" height="834" loading="lazy" alt=""><span><b>El efecto mariposa</b>Por qué no se puede predecir el clima de dentro de un mes.</span></a>
+  </div>
 </section>
 </main>
 
 <footer class="contacto" id="contacto">
   <h2 class="ajusta">¿Qué medimos?</h2>
   <div class="cierre">
-    <p class="grande">Cuéntame qué necesitas ver, contar o entender.</p>
+    <p class="grande">Si ya grabas video, puedo medir algo en él. Mira <a href="informe_vial.html">un informe de ejemplo</a>, con datos inventados.</p>
     <ul>
       <li><a class="boton" href="https://wa.me/56965840158?text=Hola%20Nicol%C3%A1s%2C%20vi%20tu%20portafolio" rel="noopener">WhatsApp +56 9 6584 0158</a></li>
       <li><a href="mailto:nikoantu@gmail.com?subject=Contacto%20desde%20tu%20portafolio">nikoantu@gmail.com</a></li>

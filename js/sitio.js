@@ -142,9 +142,6 @@
   /* Dibujos de datos */
   $('#citas').innerHTML = Array.from({ length: 32 }, (_, i) => `<li style="--i:${i}"><i></i><i></i><i></i><i></i><i></i><i></i></li>`).join('');
   $('#vasos').innerHTML = Array.from({ length: 20 }, (_, i) => `<li style="--t:${Math.round(i / 19 * 92)}"${i === 11 ? ' class="error"' : ''}></li>`).join('');
-  const vista = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visto'); vista.unobserve(e.target); } }), { threshold: 0.35 });
-  vista.observe($('#valida'));
-
   /* Videos: solo se cargan y corren cuando están a la vista */
   let pausados = quieto; const aLaVista = new Set(), boton = $('#pausa');
   const videos = $$('video[data-v]');
@@ -156,6 +153,40 @@
   const pintarPausa = () => { const r = pausados ? 'Reproducir videos' : 'Pausar videos'; boton.classList.toggle('pausado', pausados); boton.setAttribute('aria-label', r); boton.title = r; };
   pintarPausa();
   boton.addEventListener('click', () => { pausados = !pausados; pintarPausa(); aLaVista.forEach((v) => pausados ? v.pause() : correr(v)); });
+
+  /* Visor: avanza solo mientras está a la vista, hasta que la persona elige */
+  const enlaces = $$('#lista a'), marco = $('.marco'), DURA = 9000;
+  let actual = -1, solo = !quieto, va = 0, ult = 0, visible = false, rv = 0;
+  function mostrar(i, desdeClic) {
+    actual = (i + enlaces.length) % enlaces.length; va = 0;
+    enlaces.forEach((a, k) => {
+      const si = k === actual; document.getElementById(a.hash.slice(1)).classList.toggle('activo', si);
+      if (si) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      a.style.setProperty('--p', solo ? 0 : 1);
+    });
+    const a = enlaces[actual], l = a.parentElement;
+    if (l.scrollWidth > l.clientWidth) l.scrollTo({ left: a.offsetLeft - 20, behavior: quieto ? 'auto' : 'smooth' });
+    const v = document.getElementById(a.hash.slice(1)).querySelector('video');
+    if (v && v.readyState) v.currentTime = 0;
+    if (desdeClic) history.replaceState(null, '', a.hash);
+  }
+  function parar() { solo = false; enlaces[actual].style.setProperty('--p', 1); }
+  function avanzar(ahora) {
+    rv = 0; if (!solo || !visible) return;
+    if (!pausados) va += Math.min(100, Math.max(0, ahora - ult)); ult = ahora;
+    if (va >= DURA) mostrar(actual + 1); else enlaces[actual].style.setProperty('--p', va / DURA);
+    rv = requestAnimationFrame(avanzar);
+  }
+  enlaces.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); solo = false; mostrar(i, true); }));
+  $('#lista').addEventListener('keydown', (e) => {
+    const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return;
+    e.preventDefault(); solo = false; mostrar(actual + d, true); enlaces[actual].focus();
+  });
+  marco.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) parar(); });
+  const deHash = () => enlaces.findIndex((a) => a.hash === location.hash);
+  if (deHash() >= 0) { solo = false; mostrar(deHash()); marco.scrollIntoView(); } else mostrar(0);
+  addEventListener('hashchange', () => { if (deHash() >= 0) { solo = false; mostrar(deHash()); } });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; ult = performance.now(); if (visible && solo && !rv) rv = requestAnimationFrame(avanzar); }, { threshold: 0.4 }).observe(marco);
 
   /* Arranque, cuando la letra ya está */
   let anchoPrevio = 0;
