@@ -119,7 +119,8 @@ nav{position:sticky;top:0;z-index:20;border-width:0 0 1px;border-radius:0}
 .cta.ghost:hover{background:rgba(56,189,248,.1);border-color:rgba(56,189,248,.5)}
 
 /* ============ VISOR (video hero) ============ */
-.video-wrap{position:relative;overflow:hidden;background:#060b15}
+/* El visor llena todo el escenario; el texto define la altura */
+.video-wrap{position:absolute;inset:0;overflow:hidden;background:#060b15}
 .video-wrap .ratio{position:relative;height:100%}
 .video-wrap iframe,.video-wrap video,.escena{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 /* Sombra para leer el título sobre la imagen */
@@ -129,7 +130,7 @@ nav{position:sticky;top:0;z-index:20;border-width:0 0 1px;border-radius:0}
              radial-gradient(ellipse at center,rgba(0,0,0,0) 45%,rgba(0,0,0,.5) 100%)}
 
 /* Corchetes de enfoque en las 4 esquinas */
-.visor{position:relative}
+.monitor.visor{position:relative}
 .esq{position:absolute;width:22px;height:22px;border:2px solid var(--accent);pointer-events:none;z-index:3;
      transition:transform .25s var(--ease-out)}
 .e1{top:12px;left:12px;border-width:2px 0 0 2px}
