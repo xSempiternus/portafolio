@@ -209,7 +209,7 @@
 
     // Deterioros + cajas de detección
     deteccion = 0;
-    ctx.font = `600 ${Math.max(10, Math.min(13, W / 60))}px "Chakra Petch", ui-monospace, sans-serif`;
+    ctx.font = `600 ${Math.max(10, Math.min(13, W / 60))}px "JetBrains Mono", ui-monospace, monospace`;
     ctx.textBaseline = 'middle';
     objs.sort((a, b) => b.D - a.D);
     objs.forEach((o) => {
